@@ -1,96 +1,97 @@
 {
   "fps": 30,
   "total_sec": "auto",
-  "reel_sec": 50,
+  "reel_sec": 41,
   "mode": "cartoon",
-  "grade": "cyber",
-  "fx_mode": "HYBRID",
-  "render_target": "both",
+  "grade": "warm",
+  "fx_mode": "SAFE",
+  "render_target": "reel",
   "use_manim": false,
   "use_blender": false,
   "scenes": [
     {
       "part": 1,
       "start_sec": 0,
-      "end_sec": 12,
-      "setting": "house_room",
+      "end_sec": 14,
+      "setting": "tea_shop",
       "time_of_day": "morning",
-      "location": "HOME STAGE",
+      "location": "TEA STALL",
       "pose": "listen_ear",
-      "prop": "headband",
+      "prop": "camera",
       "char_pos": "around",
       "metaphor": "neon_topics",
       "topics": [
-        "BRAIN",
-        "ILLUSION",
-        "REALITY"
+        "AI Myth",
+        "Prompt Fail",
+        "Code Error"
       ],
       "metaphor_items": [
-        "Brain Signal",
-        "Illusion",
-        "Reality Check"
+        "Weak Prompt",
+        "Wrong Path",
+        "AI Bug"
       ],
-      "heading": "REALITY OR ILLUSION?",
+      "heading": "AI Romba Vethu-a?",
       "accent": "#38BDF8",
       "bgTop": "#0F172A",
       "action": "talk_casual_gesture",
-      "media_name": "house_room"
-    },
-    {
-      "part": 2,
-      "start_sec": 12,
-      "end_sec": 28,
-      "setting": "tea_shop",
-      "time_of_day": "sunset",
-      "location": "TEA STALL",
-      "pose": "wave",
-      "prop": "camera",
-      "char_pos": "left",
-      "metaphor": "hotel_menu",
-      "topics": [
-        "LUNCHBOX",
-        "SERVER",
-        "BACKGROUND"
-      ],
-      "metaphor_items": [
-        "Lunchbox Care",
-        "Background Run",
-        "Server Stability"
-      ],
-      "heading": "VIRTUAL HEART",
-      "accent": "#F59E0B",
-      "bgTop": "#1E293B",
-      "action": "explain_point_board",
       "media_name": "tea_shop"
     },
     {
-      "part": 3,
-      "start_sec": 28,
-      "end_sec": 50,
+      "part": 2,
+      "start_sec": 14,
+      "end_sec": 29,
       "setting": "village_street",
-      "time_of_day": "night",
-      "location": "DOORSTEP",
-      "pose": "arms_up",
+      "time_of_day": "sunset",
+      "location": "TECH HUB",
+      "pose": "wave",
       "prop": "none",
+      "char_pos": "left",
+      "metaphor": "hotel_menu",
+      "topics": [
+        "API Setup",
+        "Context",
+        "LLM"
+      ],
+      "metaphor_items": [
+        "Select API",
+        "Add Context",
+        "Fix Code"
+      ],
+      "heading": "Smart Fixes",
+      "accent": "#F43F5E",
+      "bgTop": "#1E1B4B",
+      "action": "explain_point_board",
+      "media_name": "village_street"
+    },
+    {
+      "part": 3,
+      "start_sec": 29,
+      "end_sec": 41,
+      "setting": "house_room",
+      "time_of_day": "night",
+      "location": "YUNA STUDIO",
+      "pose": "arms_up",
+      "prop": "headband",
       "char_pos": "right",
       "metaphor": "payment_stamp",
       "topics": [
-        "COFFEE",
-        "CODE",
-        "LOVE"
+        "Server Crash",
+        "Loop",
+        "Success"
       ],
       "metaphor_items": [
-        "Coffee Heart",
-        "Secret Code"
+        "No Crash",
+        "AI Loop",
+        "VERIFIED ✓"
       ],
-      "heading": "LOVE CODE DETECTED ✓",
-      "accent": "#EC4899",
-      "bgTop": "#020617",
+      "heading": "Ultimate Twist",
+      "accent": "#10B981",
+      "bgTop": "#064E3B",
       "action": "happy_fist_pump",
-      "media_name": "village_street"
+      "media_name": "house_room"
     }
   ],
-  "tg_msg_id": "391",
+  "tg_msg_id": "416",
   "bgm": "upbeat",
   "hook_text": "",
   "counters": [],
@@ -98,5 +99,11 @@
   "neon_rim": {
     "color": "#22D3EE",
     "intensity": 0.8
+  },
+  "render_lane": "github_fast",
+  "flow_stats": {
+    "total_shots": 8,
+    "action_shots": 0,
+    "talking_shots": 8
   }
 }

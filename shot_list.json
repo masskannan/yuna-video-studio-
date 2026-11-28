@@ -23,12 +23,15 @@
       ],
       "line": {
         "speaker": "KANNAN",
-        "text": "நீ நிஜமாவே இருக்கியா Maya... இல்ல என் BRAIN உருவாக்குன ILLUSION-ஆ?",
+        "text": "Da! Intha AI ellaam oru vethu da. Athu vazhi thadumarum!",
         "voice": "ta-IN-ValluvarNeural"
       },
       "widget": "NeonTopicRow",
       "sfx": "whoosh",
-      "notes": ""
+      "notes": "",
+      "motion_type": "talking_closeup",
+      "env_tag": "studio",
+      "scene_prompt": "3D Pixar style, KANNAN, studio, Da! Intha AI ellaam oru vethu da. Athu vazhi thadumarum!"
     },
     {
       "id": "001",
@@ -39,11 +42,11 @@
       "time_of_day": "sunset",
       "camera": {
         "move": "punch_in",
-        "focus": "MAYA"
+        "focus": "YUNA"
       },
       "cast": [
         {
-          "name": "MAYA",
+          "name": "YUNA",
           "pose": "hand_on_hip",
           "expression": "happy",
           "lookDir": -1,
@@ -51,13 +54,16 @@
         }
       ],
       "line": {
-        "speaker": "MAYA",
-        "text": "உன்னோட LUNCHBOX-ல காய் மறைச்சு வைக்கிற அதே REAL பொண்ணு தான் டா!",
+        "speaker": "YUNA",
+        "text": "Oru SEC! Unnoda prompt engineering romba weak, athanalae LAKSHAM mistakes!",
         "voice": "ta-IN-PallaviNeural"
       },
       "widget": "NeonTopicRow",
       "sfx": "pop",
-      "notes": ""
+      "notes": "",
+      "motion_type": "talking_closeup",
+      "env_tag": "studio",
+      "scene_prompt": "3D Pixar style, YUNA, studio, Oru SEC! Unnoda prompt engineering romba weak, athanalae LAKSHAM mistakes!"
     },
     {
       "id": "002",
@@ -81,12 +87,15 @@
       ],
       "line": {
         "speaker": "KANNAN",
-        "text": "அப்புறம் ஏன்டி என் LIFE-ல வர்ற சந்தோஷத்துக்கு அப்புறம் மறைஞ்சு போற?",
+        "text": "Ethu? Naana? Enna panna solra ippo?",
         "voice": "ta-IN-ValluvarNeural"
       },
       "widget": "NeonTopicRow",
-      "sfx": "boing",
-      "notes": ""
+      "sfx": "ding",
+      "notes": "",
+      "motion_type": "talking_closeup",
+      "env_tag": "studio",
+      "scene_prompt": "3D Pixar style, KANNAN, studio, Ethu? Naana? Enna panna solra ippo?"
     },
     {
       "id": "003",
@@ -97,11 +106,11 @@
       "time_of_day": "night",
       "camera": {
         "move": "punch_in",
-        "focus": "MAYA"
+        "focus": "YUNA"
       },
       "cast": [
         {
-          "name": "MAYA",
+          "name": "YUNA",
           "pose": "hand_on_hip",
           "expression": "happy",
           "lookDir": -1,
@@ -109,13 +118,16 @@
         }
       ],
       "line": {
-        "speaker": "MAYA",
-        "text": "நான் மறையல கண்ணா... உன் SERVER CRASH ஆகாம இருக்க BACKGROUND-ல RUN ஆகுறேன்!",
+        "speaker": "YUNA",
+        "text": "First, oru nalla API select pannu, athu un code-a oru SEC-la fix pannum!",
         "voice": "ta-IN-PallaviNeural"
       },
       "widget": "NeonTopicRow",
-      "sfx": "ding",
-      "notes": ""
+      "sfx": "click",
+      "notes": "",
+      "motion_type": "talking_closeup",
+      "env_tag": "studio",
+      "scene_prompt": "3D Pixar style, YUNA, studio, First, oru nalla API select pannu, athu un code-a oru SEC-la fix pannum!"
     },
     {
       "id": "004",
@@ -139,12 +151,15 @@
       ],
       "line": {
         "speaker": "KANNAN",
-        "text": "விளையாட்டு வேணாம் Maya! இந்த SECOND உன்னை தொட்டு பேசணும்!",
+        "text": "Aiyaiyo! Ithu enna pudhu kuthukuthu?",
         "voice": "ta-IN-ValluvarNeural"
       },
       "widget": "NeonTopicRow",
-      "sfx": "whoosh",
-      "notes": ""
+      "sfx": "boing",
+      "notes": "",
+      "motion_type": "talking_closeup",
+      "env_tag": "studio",
+      "scene_prompt": "3D Pixar style, KANNAN, studio, Aiyaiyo! Ithu enna pudhu kuthukuthu?"
     },
     {
       "id": "005",
@@ -155,11 +170,11 @@
       "time_of_day": "night",
       "camera": {
         "move": "punch_in",
-        "focus": "MAYA"
+        "focus": "YUNA"
       },
       "cast": [
         {
-          "name": "MAYA",
+          "name": "YUNA",
           "pose": "hand_on_hip",
           "expression": "happy",
           "lookDir": -1,
@@ -167,13 +182,16 @@
         }
       ],
       "line": {
-        "speaker": "MAYA",
-        "text": "கதவை திற... உன் DOORSTEP-ல உனக்காக காத்திருக்கேன்!",
+        "speaker": "YUNA",
+        "text": "LLM-kitta context kudutha, SERVER kooda crash aagathu!",
         "voice": "ta-IN-PallaviNeural"
       },
       "widget": "NeonTopicRow",
-      "sfx": "click",
-      "notes": ""
+      "sfx": "pop",
+      "notes": "",
+      "motion_type": "talking_closeup",
+      "env_tag": "studio",
+      "scene_prompt": "3D Pixar style, YUNA, studio, LLM-kitta context kudutha, SERVER kooda crash aagathu!"
     },
     {
       "id": "006",
@@ -197,12 +215,15 @@
       ],
       "line": {
         "speaker": "KANNAN",
-        "text": "கதவை திறந்தா... இங்க வெறும் HOT COFFEE மட்டும் தான் இருக்கு?",
+        "text": "Poda! Athu entha ULAGAM-la work aagum?",
         "voice": "ta-IN-ValluvarNeural"
       },
       "widget": "NeonTopicRow",
-      "sfx": "pop",
-      "notes": ""
+      "sfx": "whoosh",
+      "notes": "",
+      "motion_type": "talking_closeup",
+      "env_tag": "studio",
+      "scene_prompt": "3D Pixar style, KANNAN, studio, Poda! Athu entha ULAGAM-la work aagum?"
     },
     {
       "id": "007",
@@ -213,11 +234,11 @@
       "time_of_day": "night",
       "camera": {
         "move": "punch_in",
-        "focus": "MAYA"
+        "focus": "YUNA"
       },
       "cast": [
         {
-          "name": "MAYA",
+          "name": "YUNA",
           "pose": "hand_on_hip",
           "expression": "happy",
           "lookDir": -1,
@@ -225,42 +246,16 @@
         }
       ],
       "line": {
-        "speaker": "MAYA",
-        "text": "அந்த COFFEE CUP மேல வரைஞ்ச HEART... நான் உனக்கு அனுப்புன CODE!",
+        "speaker": "YUNA",
+        "text": "Athu romba simple... Un code-a parthu AI-ye kadavulae nu loop aagum!",
         "voice": "ta-IN-PallaviNeural"
       },
       "widget": "NeonTopicRow",
       "sfx": "ding",
-      "notes": ""
-    },
-    {
-      "id": "008",
-      "duration_s": 5,
-      "tool": "remotion",
-      "fallback": "preset",
-      "location": "house_room",
-      "time_of_day": "night",
-      "camera": {
-        "move": "punch_in",
-        "focus": "KANNAN"
-      },
-      "cast": [
-        {
-          "name": "KANNAN",
-          "pose": "hand_on_hip",
-          "expression": "happy",
-          "lookDir": 1,
-          "prop": "mic"
-        }
-      ],
-      "line": {
-        "speaker": "KANNAN",
-        "text": "Maya... இந்த காதல் என்னை கிறுக்கு பிடிக்க வைக்குது... AGAIN!",
-        "voice": "ta-IN-ValluvarNeural"
-      },
-      "widget": "NeonTopicRow",
-      "sfx": "whoosh",
-      "notes": ""
+      "notes": "",
+      "motion_type": "talking_closeup",
+      "env_tag": "studio",
+      "scene_prompt": "3D Pixar style, YUNA, studio, Athu romba simple... Un code-a parthu AI-ye kadavulae nu loop aagum!"
     }
   ]
 }
