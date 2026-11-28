@@ -1,0 +1,27 @@
+name: Push Kaggle GPU Kernel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'kaggle_studio/**'
+      - '.github/workflows/kaggle-push.yml'
+  workflow_dispatch:
+
+jobs:
+  push-kaggle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Push & Run Kaggle Kernel
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          pip install -q kaggle
+          kaggle kernels push -p kaggle_studio/
+          sleep 5
+          kaggle kernels status masskannan/yuna-gpu-render
