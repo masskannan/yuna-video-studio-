@@ -4,7 +4,7 @@ import { CounterHook } from "./modes/CounterHook";
 import { SafeZoneGuide } from "./SafeZoneGuide";
 import { OverlayLayer } from "./OverlayLayer";
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Img, staticFile } from "remotion";
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Img, OffthreadVideo, staticFile } from "remotion";
 import timelineRaw from "../timeline.json";
 import brandRaw from "../brand.json";
 import charsRaw from "../characters.json";
@@ -17,6 +17,8 @@ import charsManifest from "./rig/chars_manifest.json";
 import { UiUxOverlay } from "./modes/UiUxOverlay";
 import bgManifestRaw from "./bg_manifest.json";
 const bgManifest = bgManifestRaw as Record<string, string>;
+import kaggleClipsRaw from "./kaggle_clips_manifest.json";
+const kaggleClips = kaggleClipsRaw as Record<string, string>;
 
 const timeline = timelineRaw as Record<string, any>;
 const brand = brandRaw as Record<string, any>;
@@ -113,8 +115,11 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
         const sky1 = tod === "night" ? "#0F172A" : tod === "sunset" ? "#7C2D6E" : "#38BDF8";
         const sky2 = tod === "night" ? "#1E1B4B" : tod === "sunset" ? "#F97316" : "#BAE6FD";
         const sky3 = tod === "night" ? "#312E81" : tod === "sunset" ? "#FDE047" : "#FEF3C7";
+            const kClipKey = String(idx).padStart(3, "0");
+            const kClip = (timeline.render_lane === "kaggle_heavy" && kaggleClips[kClipKey]) ? kaggleClips[kClipKey] : "";
         return (
           <AbsoluteFill key={idx} style={{ opacity, transform: `scale(${zoom}) translate3d(${panX + shakeX}px, ${shakeY}px, 0)` }}>
+                {kClip ? <OffthreadVideo src={staticFile(kClip)} muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 2 }} /> : null}
         {(Boolean(bgManifest[String(timeline.bg_niche || stg)]) || ["village_street", "tea_shop", "house_room"].includes(stg)) && (timeline.fx_mode || "SAFE") !== "SAFE" && (<>
           <Img src={staticFile(bgManifest[String(timeline.bg_niche || stg)] || bgManifest[stg] || `approved/bg_${stg}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.92 }} />
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 480, background: "linear-gradient(to top, rgba(2,6,23,0.82), transparent)", pointerEvents: "none" }} />
@@ -214,8 +219,8 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
           <div style={{ padding: "6px 16px", borderRadius: 999, backgroundColor: "rgba(15, 23, 42, 0.72)", border: `1px solid ${active.accent}88`, fontSize: wide ? 22 : 24, fontWeight: 700 }}>{brand.name || "YUNA Studio"}</div>
         </div>
 
-        {(mode === "cartoon" || mode === "cinema") && charEntries.length ? (
-          <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", alignItems: "center", gap: wide ? 18 : 24, paddingBottom: wide ? 40 : 250, transform: `scale(${1 + Math.min(1, Math.max(0, (frame - active.startFrame) / Math.max(1, active.endFrame - active.startFrame))) * 0.04})`, transformOrigin: "bottom center" /* camStageZoom */ }}>
+        {(mode === "cartoon" || mode === "cinema") && charEntries.length && !(timeline.render_lane === "kaggle_heavy" && kaggleClips[String(Math.max(0, (active.part || 1) - 1)).padStart(3, "0")]) ? (
+          <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", alignItems: "center", gap: wide ? 18 : 24, paddingBottom: wide ? 40 : 155, transform: `scale(${1 + Math.min(1, Math.max(0, (frame - active.startFrame) / Math.max(1, active.endFrame - active.startFrame))) * 0.04})`, transformOrigin: "bottom center" /* camStageZoom */ }}>
             {(timeline.fx_mode || "SAFE") === "SAFE" && frame >= 75 ? (<div style={{ padding: "12px 24px", borderRadius: 16, backgroundColor: "rgba(15, 23, 42, 0.78)", border: `1.5px solid ${active.accent}88`, fontSize: wide ? 36 : 38, fontWeight: 800, textAlign: "center", maxWidth: "92%", boxShadow: "0 10px 30px rgba(0,0,0,0.5)" }}>{active.heading}</div>) : null}
             <div style={{ position: "relative", width: "100%", display: "flex", justifyContent: "space-around", alignItems: "flex-end", paddingTop: 26 }}>
             {charEntries.map(([cname, ccfg], cIdx) => {
