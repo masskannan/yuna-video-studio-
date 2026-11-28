@@ -207,8 +207,9 @@ def write_lipsync(words, out_path):
                 cues = []
                 for m in rc:
                     st = float(m.get("start", 0))
-                    sp = next((x["speaker"] for x in lt if x["start"] <= st <= x["end"]), words[0]["speaker"] if words else "YUNA")
-                    cues.append({"start": round(st, 3), "end": round(min(float(m.get("end", st + 0.1)), st + 0.45), 3), "mouth": str(m.get("value", "X")), "speaker": sp})
+                    sp = next((x["speaker"] for x in lt if x["start"] <= st <= x["end"]), "NONE")
+                    if sp != "NONE":
+                        cues.append({"start": round(st, 3), "end": round(min(float(m.get("end", st + 0.1)), st + 0.45), 3), "mouth": str(m.get("value", "X")), "speaker": sp})
                 if cues:
                     json.dump(cues, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
                     print(f"RHUBARB_PHONETIC_OK: {len(cues)} cues")

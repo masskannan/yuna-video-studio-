@@ -8,7 +8,7 @@ import { SpeedLinesOverlay } from "./motion/SpeedLinesAndMask";
 import { CursorRipple } from "./ui/UiExtendedPack";
 import { CardRain40, NeonTopicRow, BusLoadBalancer, HotelMenuCard, PaymentStampCard } from "./MetaphorWidgets";
 
-export const FxLayer: React.FC<{fxMode?: FxMode; scenes?: any[]}> = ({fxMode = "SAFE", scenes = []}) => {
+export const FxLayer: React.FC<{fxMode?: FxMode; scenes?: any[]; mode?: string}> = ({fxMode = "SAFE", scenes = [], mode = "cartoon"}) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   if (fxMode === "SAFE") return null;
@@ -27,7 +27,7 @@ export const FxLayer: React.FC<{fxMode?: FxMode; scenes?: any[]}> = ({fxMode = "
 
   const renderMetaphor = () => {
     if (metaphor === "card_rain") return <CardRain40 title={title.slice(0, 24)} />;
-    if (metaphor === "bus_balancer") return <BusLoadBalancer title={title} items={items} />;
+    if (metaphor === "bus_balancer") return mode === "cartoon" ? <NeonTopicRow topics={topics} /> : <BusLoadBalancer title={title} items={items} />;
     if (metaphor === "hotel_menu") return <HotelMenuCard title={title} items={items} />;
     if (metaphor === "payment_stamp") return <PaymentStampCard title={title} items={items} />;
     return <NeonTopicRow topics={topics} />;
@@ -39,7 +39,7 @@ export const FxLayer: React.FC<{fxMode?: FxMode; scenes?: any[]}> = ({fxMode = "
       <AudioWaveformGlow config={on} fxMode={fxMode} />
       <SceneTransition config={on} fxMode={fxMode} startFrame={segStart} durationFrames={10} kind={idx % 2 === 0 ? "wipe" : "slide"} />
       {frame >= 90 ? <div style={{ opacity: fadeOut * interpolate(frame, [90, 102], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>{renderMetaphor()}</div> : null}
-      {idx === 0 ? <SpeedLinesOverlay config={on} fxMode={fxMode} /> : <CursorRipple config={on} fxMode={fxMode} x={0.72} y={0.34} />}
+      {idx === 0 ? <SpeedLinesOverlay config={on} fxMode={fxMode} /> : (mode !== "cartoon" ? <CursorRipple config={on} fxMode={fxMode} x={0.72} y={0.34} /> : null)}
     </>
   );
 };

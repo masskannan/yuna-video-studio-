@@ -17,6 +17,7 @@ export interface UniversalCharProps {
   action?: string;
   emotion?: string;
   neonRim?: { color: string; intensity: number };
+  sceneStartFrame?: number;
 }
 
 const POSE_TO_ACTION: Record<string, string> = {
@@ -70,6 +71,7 @@ export const UniversalCharacter: React.FC<UniversalCharProps> = ({
   action = "",
   emotion = "neutral",
   neonRim,
+  sceneStartFrame = 0,
 }) => {
   const { fps } = useVideoConfig();
   const key = name.toLowerCase();
@@ -106,7 +108,7 @@ export const UniversalCharacter: React.FC<UniversalCharProps> = ({
     const shR = { x: rig.pivots.shoulder_r.x * cw, y: rig.pivots.shoulder_r.y * ch };
     const ub = rig.bones_px.upper_arm_r;
     const fb = rig.bones_px.forearm_r;
-    const pSpring = spring({ frame: Math.max(0, frame), fps, config: { damping: 14, stiffness: 140 } });
+    const pSpring = spring({ frame: Math.max(0, frame - sceneStartFrame), fps, config: { damping: 14, stiffness: 140 } });
     let tgt = { x: shR.x + (isTalking ? 120 + Math.sin(timeSec * 3.0) * 26 : 70), y: shR.y + (isTalking ? 85 + Math.cos(timeSec * 3.0) * 18 : 200) };
     if (actKey.includes("high_five")) tgt = { x: shR.x + 125, y: shR.y - 165 * pSpring };
     else if (actKey.includes("handshake")) tgt = { x: shR.x + 185 * pSpring, y: shR.y + 70 + Math.sin(timeSec * 6.5) * 14 };
@@ -163,8 +165,17 @@ export const UniversalCharacter: React.FC<UniversalCharProps> = ({
           {rig.framing !== "half_body" && renderLayer("legs", { position: "absolute", inset: 0, zIndex: 20 })}
           <div style={{ position: "absolute", inset: 0, zIndex: 30, transformOrigin: pelvisOrigin, transform: `translateY(${torsoBreathY}px) rotate(${torsoLeanDeg}deg)` }}>
             {renderLayer("back_hair", { position: "absolute", inset: 0, zIndex: 10, transform: `translateX(${shiftFor(-0.4)}px)` })}
-            {renderLayer("upper_arm_l", { position: "absolute", inset: 0, zIndex: 26, transform: `translateX(${shiftFor(0.25)}px)` })}
-            {renderLayer("forearm_l", { position: "absolute", inset: 0, zIndex: 27, transform: `translateX(${shiftFor(0.28)}px)` })}
+            {(() => {
+              const leftArmSway = Math.sin(timeSec * 2.5) * (isTalking ? 4.5 : 2.0);
+              const shLOrigin = `${rig.pivots.shoulder_l.x * 100}% ${rig.pivots.shoulder_l.y * 100}%`;
+              return (
+                <div style={{ position: "absolute", inset: 0, zIndex: 26, transformOrigin: shLOrigin, transform: `translateX(${shiftFor(0.25)}px) rotate(${leftArmSway}deg)` }}>
+                  {renderLayer("upper_arm_l", { position: "absolute", inset: 0 })}
+                  {renderLayer("forearm_l", { position: "absolute", inset: 0 })}
+                </div>
+              );
+            })()}
+            {/* LEFT_FOREARM_NESTED */}
             {renderLayer("torso", { position: "absolute", inset: 0, zIndex: 30, transform: `translateX(${shiftFor(0.20)}px)` })}
             <div style={{ position: "absolute", inset: 0, zIndex: 40, transformOrigin: neckOrigin, transform: `rotate(${headRotDeg}deg) scaleX(${foreshortenX})` }}>
               {renderLayer("head", { position: "absolute", inset: 0, zIndex: 40, transform: `translateX(${shiftFor(1.0)}px)` })}

@@ -113,7 +113,7 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
         const sky3 = tod === "night" ? "#312E81" : tod === "sunset" ? "#FDE047" : "#FEF3C7";
         return (
           <AbsoluteFill key={idx} style={{ opacity, transform: `scale(${zoom}) translate3d(${panX + shakeX}px, ${shakeY}px, 0)` }}>
-        {["village_street", "tea_shop", "house_room"].includes(stg) && (timeline.fx_mode || "SAFE") !== "SAFE" && (<>
+        {(Boolean(bgManifest[String(timeline.bg_niche || stg)]) || ["village_street", "tea_shop", "house_room"].includes(stg)) && (timeline.fx_mode || "SAFE") !== "SAFE" && (<>
           <Img src={staticFile(bgManifest[String(timeline.bg_niche || stg)] || bgManifest[stg] || `approved/bg_${stg}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.92 }} />
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 480, background: "linear-gradient(to top, rgba(2,6,23,0.82), transparent)", pointerEvents: "none" }} />
           {/* YUNA_KINETIC_HOOK */}
@@ -204,7 +204,7 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
         );
       })}
 
-      <AbsoluteFill style={{ color: "#F8FAFC", padding: wide ? "56px 96px" : "135px 96px 210px 40px", display: "flex", flexDirection: "column", justifyContent: "space-between", zIndex: 20 }}>
+      <AbsoluteFill style={{ color: "#F8FAFC", padding: wide ? "56px 96px" : "135px 40px 120px 40px", display: "flex", flexDirection: "column", justifyContent: "space-between", zIndex: 20 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ padding: "8px 16px", borderRadius: 999, backgroundColor: "rgba(15, 23, 42, 0.86)", border: "1.5px solid #FACC15", fontSize: wide ? 20 : 21, fontWeight: 900, color: "#FDE047", letterSpacing: 0.6 }}>
             📍 {String(((Array.isArray(timeline.scenes) ? timeline.scenes : []).find((rs: any, ri: number) => (rs.part || ri + 1) === active.part) || {}).location || "YUNA STUDIO").toUpperCase()}
@@ -213,22 +213,22 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
         </div>
 
         {(mode === "cartoon" || mode === "cinema") && charEntries.length ? (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: wide ? 24 : 38, paddingBottom: wide ? 120 : 195 }}>
+          <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", alignItems: "center", gap: wide ? 18 : 24, paddingBottom: wide ? 40 : 250 }}>
             {(timeline.fx_mode || "SAFE") === "SAFE" && frame >= 75 ? (<div style={{ padding: "12px 24px", borderRadius: 16, backgroundColor: "rgba(15, 23, 42, 0.78)", border: `1.5px solid ${active.accent}88`, fontSize: wide ? 36 : 38, fontWeight: 800, textAlign: "center", maxWidth: "92%", boxShadow: "0 10px 30px rgba(0,0,0,0.5)" }}>{active.heading}</div>) : null}
             <div style={{ position: "relative", width: "100%", display: "flex", justifyContent: "space-around", alignItems: "flex-end", paddingTop: 26 }}>
             {charEntries.map(([cname, ccfg], cIdx) => {
                 const rSc = (Array.isArray(timeline.scenes) ? timeline.scenes : []).find((rs: any, ri: number) => (rs.part || ri + 1) === active.part) || {};
                 const hasCustomRig = Boolean((charsManifest as Record<string, any>)[cname.toLowerCase()]);
                 return hasCustomRig ? (
-                  <UniversalCharacter key={cname} name={cname} cfg={ccfg} mouth={activeSpeaker === cname && activeLip ? activeLip.mouth : "X"} frame={frame} active={activeSpeaker === cname} accent={active.accent} lookDir={cIdx === 0 ? 1 : -1} pose={rSc.pose} prop={rSc.prop} action={rSc.action || ""} emotion={rSc.emotion || timeline.emotion || "neutral"} neonRim={timeline.neon_rim} />
+                  <div key={cname} style={{ transform: wide ? "none" : "scale(1.36)", transformOrigin: "bottom center" }}><UniversalCharacter key={cname} name={cname} cfg={ccfg} mouth={activeSpeaker.toUpperCase() === cname.toUpperCase() && activeLip ? activeLip.mouth : "X"} frame={frame} active={activeSpeaker.toUpperCase() === cname.toUpperCase()} accent={active.accent} lookDir={cIdx === 0 ? 1 : -1} pose={rSc.pose} prop={rSc.prop} action={rSc.action || ""} emotion={rSc.emotion || timeline.emotion || "neutral"} neonRim={timeline.neon_rim} sceneStartFrame={active.startFrame} /></div>
                 ) : (
                   <div key={cname} style={{ transform: "scale(1.42)", transformOrigin: "bottom center" }}><CharacterRig
                     key={cname}
                     name={cname}
                     cfg={ccfg}
-                    mouth={activeSpeaker === cname && activeLip ? activeLip.mouth : "X"}
+                    mouth={activeSpeaker.toUpperCase() === cname.toUpperCase() && activeLip ? activeLip.mouth : "X"}
                     frame={frame}
-                    active={activeSpeaker === cname}
+                    active={activeSpeaker.toUpperCase() === cname.toUpperCase()}
                     accent={active.accent}
                     lookDir={cIdx === 0 ? 1 : -1}
                     pose={rSc.pose || (cIdx === 0 ? (active.part % 2 === 1 ? "listen_ear" : "wave") : "hand_on_hip")}
@@ -237,7 +237,7 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
                 );
               })}
             </div>
-            <div style={{ width: "92%", height: 14, borderRadius: 999, background: `linear-gradient(90deg, transparent, ${active.accent}, transparent)`, opacity: 0.75 }} />
+            {/* YUNA_FOOT_BAR_REMOVED */}
             </div>
             ) : mode === "split_pip" ? (
           <SplitPip wide={wide} frame={frame} accent={active.accent} heading={active.heading} mediaName={((Array.isArray(timeline.scenes) ? timeline.scenes : []).find((rs: any, ri: number) => (rs.part || ri + 1) === active.part) || {}).media_name} charName={activeSpeaker} charCfg={characters[activeSpeaker] || charEntries[0]?.[1] || {}} mouth={activeLip ? activeLip.mouth : "X"} pose={((Array.isArray(timeline.scenes) ? timeline.scenes : []).find((rs: any, ri: number) => (rs.part || ri + 1) === active.part) || {}).pose} prop={((Array.isArray(timeline.scenes) ? timeline.scenes : []).find((rs: any, ri: number) => (rs.part || ri + 1) === active.part) || {}).prop} action={((Array.isArray(timeline.scenes) ? timeline.scenes : []).find((rs: any, ri: number) => (rs.part || ri + 1) === active.part) || {}).action || ""} />
@@ -280,7 +280,7 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
       <OverlayLayer />
       <Captions />
       <SafeZoneGuide />
-          {frame >= 135 && <FxLayer fxMode={(timeline.fx_mode as any) ?? "SAFE"} scenes={timeline.scenes} />}
+          {frame >= 135 && <FxLayer fxMode={(timeline.fx_mode as any) ?? "SAFE"} scenes={timeline.scenes}  mode={mode} />}
     </AbsoluteFill>
   );
 };

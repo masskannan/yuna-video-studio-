@@ -776,7 +776,7 @@ OUR ENGINE CAPABILITIES (USE THESE FULLY):
    - "payment_stamp": 2-step summary + "VERIFIED ✓" stamp from metaphor_items[]
 5. 3-Beat Viral Arc:
    - Scene 1 (morning, 0-12s): Hook Question/Myth (pose: "listen_ear", metaphor: "neon_topics"|"bus_balancer")
-   - Scene 2 (sunset, 12-28s): Fast Debate + Concrete Metaphor (pose: "wave", metaphor: "bus_balancer"|"hotel_menu")
+   - Scene 2 (sunset, 12-28s): Fast Debate + Concrete Metaphor (pose: "wave", metaphor: "hotel_menu"|"neon_topics")
    - Scene 3 (night, 28-40s): Twist + Loop Punchline (pose: "arms_up", prop: "headband", metaphor: "payment_stamp") — NO boring "Subscribe" ending.
 
 Return ONLY valid JSON:
@@ -855,7 +855,7 @@ Return ONLY valid JSON:
     if (!chars[c3d]) {
       if (ci === 0 && chars["KANNAN"] && !dlgStr.includes("KANNAN")) delete chars["KANNAN"];
       if (ci === 1 && chars["YUNA"] && !dlgStr.includes("YUNA")) delete chars["YUNA"];
-      chars[c3d] = { type: "character", body_color: ci % 2 === 0 ? "#38BDF8" : "#A855F7", dress_style: "casual", dress_color: "#0284C7", expression: "happy", hat: "none", mustache: "none", glasses: "none", voice: ci % 2 === 0 ? "ta-IN-ValluvarNeural" : "ta-IN-PallaviNeural" };
+      chars[c3d] = { type: "character", body_color: ci % 2 === 0 ? "#38BDF8" : "#A855F7", dress_style: "casual", dress_color: ci % 2 === 0 ? "#0284C7" : "#BE123C", expression: "happy", hat: "none", mustache: "none", glasses: "none", voice: ci % 2 === 0 ? "ta-IN-ValluvarNeural" : "ta-IN-PallaviNeural" };
     }
   }
   const dlgRaw = Array.isArray(parsed.dialogue) && parsed.dialogue.length ? parsed.dialogue : [{ speaker: Object.keys(chars)[0], text: scriptText.slice(0, 140), sfx: "pop" }];

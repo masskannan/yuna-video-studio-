@@ -25,10 +25,18 @@ export const Captions: React.FC = () => {
   const chunks: WordItem[][] = [];
   let i = 0;
   while (i < words.length) {
-    const rem = words.length - i;
-    const take = rem === baseSize + 1 ? baseSize - 1 : Math.min(baseSize, rem);
-    chunks.push(words.slice(i, i + take));
-    i += take;
+    const firstSpk = words[i].speaker;
+    let endIdx = i + 1;
+    while (
+      endIdx < words.length &&
+      endIdx - i < baseSize &&
+      words[endIdx].speaker === firstSpk &&
+      words[endIdx].start - words[endIdx - 1].end <= 0.35
+    ) {
+      endIdx++;
+    }
+    chunks.push(words.slice(i, endIdx));
+    i = endIdx;
   }
 
   const group = chunks.find((grp) => time >= grp[0].start && time <= grp[grp.length - 1].end + 0.15);
