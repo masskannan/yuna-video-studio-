@@ -110,7 +110,7 @@ def inject_3tone_css_recolor_and_namespace(svg_text: str, css_var: str, char_id:
             else:
                 rep = f"var({css_var}, {dom_hex})"
             svg_text = svg_text.replace(f'fill="{hx}"', f'fill="{rep}"')
-    return re.sub(r"<svg ", f'<svg data-yuna-layer="{layer_name}" ', svg_text, count=1)
+    return re.sub(r"<svg ", f'<svg data-yuna-layer="{layer_name}" style="width:100%;height:100%;display:block" ', svg_text, count=1)
 
 def vectorize_body_layer(png_path: Path, svg_path: Path, css_var: str, char_id: str, layer_name: str):
     if vtracer is None:
@@ -282,7 +282,9 @@ def analyze_and_split(png_path, out_dir):
 
     eb, mb, hb = face_boxes["eye_box"], face_boxes["mouth_box"], face_boxes["head_box"]
     eye_m = np.zeros((H, W), dtype=np.uint8)
-    eye_m[int(eb["y"]*H):int((eb["y"]+eb["h"])*H), int(eb["x"]*W):int((eb["x"]+eb["w"])*W)] = 255
+    _em_img = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(_em_img).ellipse((int(eb["x"]*W), int(eb["y"]*H), int((eb["x"]+eb["w"])*W), int((eb["y"]+eb["h"])*H)), fill=255)
+    eye_m = np.array(_em_img.filter(ImageFilter.GaussianBlur(4))) # eye_m_ellip
     mouth_m = np.zeros((H, W), dtype=np.uint8)
     mouth_m[int(mb["y"]*H):int((mb["y"]+mb["h"])*H), int(mb["x"]*W):int((mb["x"]+mb["w"])*W)] = 255
     save_masked_layer(cropped, eye_m, layers_dir / "eyes_open.png")
@@ -293,19 +295,23 @@ def analyze_and_split(png_path, out_dir):
 
     bh_m = np.zeros((H, W), dtype=np.uint8)
     bh_m[max(0, int((hb["y"]-0.05)*H)):min(H, int((pivots["neck_pivot"]["y"]+0.08)*H)), max(0, int((hb["x"]-0.05)*W)):min(W, int((hb["x"]+hb["w"]+0.05)*W))] = 255
+    save_masked_layer(cropped, mouth_m, layers_dir / "mouth_X.png")
+    if cv2 is not None:
+        _hm_er = cv2.erode(head_m, np.ones((15, 15), np.uint8), iterations=1)
+        bh_m = np.maximum(0, bh_m.astype(np.int16) - _hm_er.astype(np.int16)).astype(np.uint8)
     save_masked_layer(cropped, bh_m, layers_dir / "back_hair.png")
     generate_prebaked_rim_mask(cropped, layers_dir / "rim_mask.png")
 
     ua_l_m = build_capsule_mask((W, H), pivots["shoulder_l"], pivots["elbow_l"], 0.055, 1.0)
-    fa_l_m = build_capsule_mask((W, H), pivots["elbow_l"], pivots["wrist_l"], 0.045, 0.92)
+    fa_l_m = build_capsule_mask((W, H), pivots["elbow_l"], pivots["wrist_l"], 0.045, 1.08)
     ua_r_m = build_capsule_mask((W, H), pivots["shoulder_r"], pivots["elbow_r"], 0.055, 1.0)
-    fa_r_m = build_capsule_mask((W, H), pivots["elbow_r"], pivots["wrist_r"], 0.045, 0.92)
+    fa_r_m = build_capsule_mask((W, H), pivots["elbow_r"], pivots["wrist_r"], 0.045, 1.08)
     for lm, ln in [(ua_l_m, "upper_arm_l"), (fa_l_m, "forearm_l"), (ua_r_m, "upper_arm_r"), (fa_r_m, "forearm_r")]:
         save_masked_layer(cropped, lm, layers_dir / f"{ln}.png")
 
     torso_clean = inpaint_erase_region(cropped, np.maximum.reduce([ua_l_m, fa_l_m, ua_r_m, fa_r_m]))
     torso_m = np.zeros((H, W), dtype=np.uint8)
-    torso_m[int(pivots["neck_pivot"]["y"]*H):int(pivots["pelvis"]["y"]*H), int(max(0, pivots["shoulder_l"]["x"]-0.04)*W):int(min(1, pivots["shoulder_r"]["x"]+0.04)*W)] = 255
+    torso_m[int(pivots["neck_pivot"]["y"]*H):min(H, int((pivots["pelvis"]["y"]+0.03)*H)), int(max(0, pivots["shoulder_l"]["x"]-0.04)*W):int(min(1, pivots["shoulder_r"]["x"]+0.04)*W)] = 255
     save_masked_layer(torso_clean, torso_m, layers_dir / "torso.png")
 
     legs_m = np.zeros((H, W), dtype=np.uint8)
@@ -342,7 +348,7 @@ def analyze_and_split(png_path, out_dir):
         "bones_px": bones_px,
         "face_boxes": face_boxes,
         "layers": layers_meta,
-        "mouth_visemes": {c: f"layers/mouth_{c}.svg" for c in "ABCDEFGHX"},
+        "mouth_visemes": {c: ("layers/mouth_X.png" if c in ("A", "X") else f"layers/mouth_{c}.svg") for c in "ABCDEFGHX"},
         "size": [W, H],
         "neck_y": neck_y, "hip_y": hip_y, "torso_x": [torso_x0, torso_x1],
         "body_profile": {"type": body_type, "width_ratio": width_ratio, "head_ratio": head_ratio, "torso_ratio": torso_ratio, "leg_ratio": leg_ratio},

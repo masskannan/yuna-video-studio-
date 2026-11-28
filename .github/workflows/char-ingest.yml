@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'assets/raw_chars/**'
+      - 'scripts/auto_rig_char.py'
   workflow_dispatch:
 
 permissions:
@@ -21,8 +22,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libgl1 libegl1 libgles2 libglib2.0-0
           pip install --quiet pillow numpy opencv-python-headless mediapipe vtracer
           mkdir -p models
-          curl -sL -o models/pose_landmarker_heavy.task "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/latest/pose_landmarker_heavy.task" || true
-          curl -sL -o models/face_landmarker.task "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task" || true
+          curl -sfL -o models/pose_landmarker_heavy.task "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/latest/pose_landmarker_heavy.task"
+          curl -sfL -o models/face_landmarker.task "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task"
+          python3 -c "from pathlib import Path; assert all(Path(m).stat().st_size > 1_000_000 for m in ['models/pose_landmarker_heavy.task','models/face_landmarker.task'])"
       - name: Parse Character Sheets & Update Manifest
         run: |
           python3 - << 'PYEOF'
