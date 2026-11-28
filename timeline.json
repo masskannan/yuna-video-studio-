@@ -1,101 +1,102 @@
 {
   "fps": 30,
   "total_sec": "auto",
-  "reel_sec": 40,
+  "reel_sec": 50,
   "mode": "cartoon",
-  "grade": "warm",
+  "grade": "cyber",
   "fx_mode": "HYBRID",
-  "render_target": "reel",
-  "use_manim": true,
-  "use_blender": true,
+  "render_target": "both",
+  "use_manim": false,
+  "use_blender": false,
   "scenes": [
     {
       "part": 1,
       "start_sec": 0,
       "end_sec": 12,
-      "setting": "village_street",
+      "setting": "house_room",
       "time_of_day": "morning",
-      "location": "TEA STALL",
+      "location": "HOME STAGE",
       "pose": "listen_ear",
-      "prop": "camera",
-      "char_pos": "left",
+      "prop": "headband",
+      "char_pos": "around",
       "metaphor": "neon_topics",
       "topics": [
-        "UPI Scam",
-        "Fake Cashback",
-        "Click Warning"
+        "BRAIN",
+        "ILLUSION",
+        "REALITY"
       ],
       "metaphor_items": [
-        "₹500 Offer",
-        "Click Link",
-        "Scam Alert"
+        "Brain Signal",
+        "Illusion",
+        "Reality Check"
       ],
-      "heading": "FAKE UPI CASHBACK SCAM",
-      "accent": "#F43F5E",
+      "heading": "REALITY OR ILLUSION?",
+      "accent": "#38BDF8",
       "bgTop": "#0F172A",
       "action": "talk_casual_gesture",
-      "media_name": "village_street"
+      "media_name": "house_room"
     },
     {
       "part": 2,
       "start_sec": 12,
-      "end_sec": 26,
+      "end_sec": 28,
       "setting": "tea_shop",
       "time_of_day": "sunset",
-      "location": "TECH HUB",
+      "location": "TEA STALL",
       "pose": "wave",
-      "prop": "none",
-      "char_pos": "around",
+      "prop": "camera",
+      "char_pos": "left",
       "metaphor": "hotel_menu",
       "topics": [
-        "Scam Clues",
-        "Fake APK",
-        "Bank Policy"
+        "LUNCHBOX",
+        "SERVER",
+        "BACKGROUND"
       ],
       "metaphor_items": [
-        "No APK Links",
-        "Official App Only",
-        "Never Share OTP"
+        "Lunchbox Care",
+        "Background Run",
+        "Server Stability"
       ],
-      "heading": "HOW TO DETECT SCAMS",
-      "accent": "#38BDF8",
-      "bgTop": "#1E1B4B",
+      "heading": "VIRTUAL HEART",
+      "accent": "#F59E0B",
+      "bgTop": "#1E293B",
       "action": "explain_point_board",
       "media_name": "tea_shop"
     },
     {
       "part": 3,
-      "start_sec": 26,
-      "end_sec": 40,
-      "setting": "house_room",
+      "start_sec": 28,
+      "end_sec": 50,
+      "setting": "village_street",
       "time_of_day": "night",
-      "location": "YUNA STUDIO",
+      "location": "DOORSTEP",
       "pose": "arms_up",
-      "prop": "headband",
+      "prop": "none",
       "char_pos": "right",
       "metaphor": "payment_stamp",
       "topics": [
-        "Stay Safe",
-        "Official App Check"
+        "COFFEE",
+        "CODE",
+        "LOVE"
       ],
       "metaphor_items": [
-        "Check Official App",
-        "VERIFIED SCAM PROTECTION"
+        "Coffee Heart",
+        "Secret Code"
       ],
-      "heading": "STAY SAFE ONLINE",
-      "accent": "#10B981",
-      "bgTop": "#064E3B",
+      "heading": "LOVE CODE DETECTED ✓",
+      "accent": "#EC4899",
+      "bgTop": "#020617",
       "action": "happy_fist_pump",
-      "media_name": "house_room"
+      "media_name": "village_street"
     }
   ],
-  "tg_msg_id": "384",
-  "bgm": "tech",
+  "tg_msg_id": "391",
+  "bgm": "upbeat",
   "hook_text": "",
   "counters": [],
-  "bg_niche": "bank_counter",
+  "bg_niche": "cyber_desk",
   "neon_rim": {
-    "color": "#FBBF24",
-    "intensity": 0.25
+    "color": "#22D3EE",
+    "intensity": 0.8
   }
 }

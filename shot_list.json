@@ -10,11 +10,11 @@
       "time_of_day": "morning",
       "camera": {
         "move": "punch_in",
-        "focus": "ARJUN"
+        "focus": "KANNAN"
       },
       "cast": [
         {
-          "name": "ARJUN",
+          "name": "KANNAN",
           "pose": "hand_on_hip",
           "expression": "happy",
           "lookDir": 1,
@@ -22,8 +22,8 @@
         }
       ],
       "line": {
-        "speaker": "ARJUN",
-        "text": "மாயா, ₹500 UPI cashback வந்திருக்கு, click பண்ணட்டுமா?",
+        "speaker": "KANNAN",
+        "text": "நீ நிஜமாவே இருக்கியா Maya... இல்ல என் BRAIN உருவாக்குன ILLUSION-ஆ?",
         "voice": "ta-IN-ValluvarNeural"
       },
       "widget": "NeonTopicRow",
@@ -52,7 +52,7 @@
       ],
       "line": {
         "speaker": "MAYA",
-        "text": "ஏய் STOP அர்ஜுன்! அது 100% fake scam link, பணம் போயிடும்!",
+        "text": "உன்னோட LUNCHBOX-ல காய் மறைச்சு வைக்கிற அதே REAL பொண்ணு தான் டா!",
         "voice": "ta-IN-PallaviNeural"
       },
       "widget": "NeonTopicRow",
@@ -68,11 +68,11 @@
       "time_of_day": "night",
       "camera": {
         "move": "punch_in",
-        "focus": "ARJUN"
+        "focus": "KANNAN"
       },
       "cast": [
         {
-          "name": "ARJUN",
+          "name": "KANNAN",
           "pose": "hand_on_hip",
           "expression": "happy",
           "lookDir": 1,
@@ -80,12 +80,12 @@
         }
       ],
       "line": {
-        "speaker": "ARJUN",
-        "text": "அடடா, எப்படிக் கண்டுபிடிச்ச?",
+        "speaker": "KANNAN",
+        "text": "அப்புறம் ஏன்டி என் LIFE-ல வர்ற சந்தோஷத்துக்கு அப்புறம் மறைஞ்சு போற?",
         "voice": "ta-IN-ValluvarNeural"
       },
       "widget": "NeonTopicRow",
-      "sfx": "click",
+      "sfx": "boing",
       "notes": ""
     },
     {
@@ -110,11 +110,156 @@
       ],
       "line": {
         "speaker": "MAYA",
-        "text": "பாருங்க, bank எப்போதும் APK link அனுப்பாது — எப்பவும் official app-ல check பண்ணுங்க!",
+        "text": "நான் மறையல கண்ணா... உன் SERVER CRASH ஆகாம இருக்க BACKGROUND-ல RUN ஆகுறேன்!",
         "voice": "ta-IN-PallaviNeural"
       },
       "widget": "NeonTopicRow",
       "sfx": "ding",
+      "notes": ""
+    },
+    {
+      "id": "004",
+      "duration_s": 5,
+      "tool": "remotion",
+      "fallback": "preset",
+      "location": "tea_shop",
+      "time_of_day": "night",
+      "camera": {
+        "move": "punch_in",
+        "focus": "KANNAN"
+      },
+      "cast": [
+        {
+          "name": "KANNAN",
+          "pose": "hand_on_hip",
+          "expression": "happy",
+          "lookDir": 1,
+          "prop": "mic"
+        }
+      ],
+      "line": {
+        "speaker": "KANNAN",
+        "text": "விளையாட்டு வேணாம் Maya! இந்த SECOND உன்னை தொட்டு பேசணும்!",
+        "voice": "ta-IN-ValluvarNeural"
+      },
+      "widget": "NeonTopicRow",
+      "sfx": "whoosh",
+      "notes": ""
+    },
+    {
+      "id": "005",
+      "duration_s": 5,
+      "tool": "remotion",
+      "fallback": "preset",
+      "location": "house_room",
+      "time_of_day": "night",
+      "camera": {
+        "move": "punch_in",
+        "focus": "MAYA"
+      },
+      "cast": [
+        {
+          "name": "MAYA",
+          "pose": "hand_on_hip",
+          "expression": "happy",
+          "lookDir": -1,
+          "prop": "mic"
+        }
+      ],
+      "line": {
+        "speaker": "MAYA",
+        "text": "கதவை திற... உன் DOORSTEP-ல உனக்காக காத்திருக்கேன்!",
+        "voice": "ta-IN-PallaviNeural"
+      },
+      "widget": "NeonTopicRow",
+      "sfx": "click",
+      "notes": ""
+    },
+    {
+      "id": "006",
+      "duration_s": 5,
+      "tool": "remotion",
+      "fallback": "preset",
+      "location": "village_street",
+      "time_of_day": "night",
+      "camera": {
+        "move": "punch_in",
+        "focus": "KANNAN"
+      },
+      "cast": [
+        {
+          "name": "KANNAN",
+          "pose": "hand_on_hip",
+          "expression": "happy",
+          "lookDir": 1,
+          "prop": "mic"
+        }
+      ],
+      "line": {
+        "speaker": "KANNAN",
+        "text": "கதவை திறந்தா... இங்க வெறும் HOT COFFEE மட்டும் தான் இருக்கு?",
+        "voice": "ta-IN-ValluvarNeural"
+      },
+      "widget": "NeonTopicRow",
+      "sfx": "pop",
+      "notes": ""
+    },
+    {
+      "id": "007",
+      "duration_s": 5,
+      "tool": "remotion",
+      "fallback": "preset",
+      "location": "tea_shop",
+      "time_of_day": "night",
+      "camera": {
+        "move": "punch_in",
+        "focus": "MAYA"
+      },
+      "cast": [
+        {
+          "name": "MAYA",
+          "pose": "hand_on_hip",
+          "expression": "happy",
+          "lookDir": -1,
+          "prop": "mic"
+        }
+      ],
+      "line": {
+        "speaker": "MAYA",
+        "text": "அந்த COFFEE CUP மேல வரைஞ்ச HEART... நான் உனக்கு அனுப்புன CODE!",
+        "voice": "ta-IN-PallaviNeural"
+      },
+      "widget": "NeonTopicRow",
+      "sfx": "ding",
+      "notes": ""
+    },
+    {
+      "id": "008",
+      "duration_s": 5,
+      "tool": "remotion",
+      "fallback": "preset",
+      "location": "house_room",
+      "time_of_day": "night",
+      "camera": {
+        "move": "punch_in",
+        "focus": "KANNAN"
+      },
+      "cast": [
+        {
+          "name": "KANNAN",
+          "pose": "hand_on_hip",
+          "expression": "happy",
+          "lookDir": 1,
+          "prop": "mic"
+        }
+      ],
+      "line": {
+        "speaker": "KANNAN",
+        "text": "Maya... இந்த காதல் என்னை கிறுக்கு பிடிக்க வைக்குது... AGAIN!",
+        "voice": "ta-IN-ValluvarNeural"
+      },
+      "widget": "NeonTopicRow",
+      "sfx": "whoosh",
       "notes": ""
     }
   ]
