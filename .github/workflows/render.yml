@@ -26,6 +26,7 @@ jobs:
       use_manim: ${{ steps.flags.outputs.use_manim }}
       use_blender: ${{ steps.flags.outputs.use_blender }}
       render_target: ${{ steps.flags.outputs.render_target }}
+      render_lane: ${{ steps.flags.outputs.render_lane }}
       matrix: ${{ steps.p.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4

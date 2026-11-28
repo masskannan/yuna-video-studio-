@@ -963,6 +963,10 @@ Return ONLY valid JSON:
     }));
   }
 
+  const shotsObj = buildShotList(dlg, null, tl);
+  const actionCount = shotsObj.shots.filter(x => x.motion_type === "i2v_action").length;
+  tl.render_lane = opts.render_lane || (actionCount > 0 ? "kaggle_heavy" : "github_fast");
+  tl.flow_stats = { total_shots: shotsObj.shots.length, action_shots: actionCount, talking_shots: shotsObj.shots.filter(x => x.motion_type === "talking_closeup").length };
   let upRes = { ok: false }, ncData = {};
   for (let attempt = 0; attempt < 3; attempt++) {
     const refRes = await gh("/git/ref/heads/main", env);
@@ -979,7 +983,7 @@ Return ONLY valid JSON:
           { path: "timeline.json", mode: "100644", type: "blob", content: JSON.stringify(tl, null, 2) },
           { path: "characters.json", mode: "100644", type: "blob", content: JSON.stringify(chars, null, 2) },
           { path: "dialogue.json", mode: "100644", type: "blob", content: JSON.stringify(dlg, null, 2) },
-          { path: "shot_list.json", mode: "100644", type: "blob", content: JSON.stringify(buildShotList(dlg, null), null, 2) }
+          { path: "shot_list.json", mode: "100644", type: "blob", content: JSON.stringify(shotsObj, null, 2) }
         ]
       })
     });
@@ -993,7 +997,21 @@ Return ONLY valid JSON:
     if (upRes.ok) break;
     await new Promise(r => setTimeout(r, 400));
   }
-  return { ok: upRes.ok, sha: String(ncData.sha || "").slice(0, 7), mode: tl.mode, grade: tl.grade, lines: dlg.length, target };
+  return { ok: upRes.ok, sha: String(ncData.sha || "").slice(0, 7), mode: tl.mode, grade: tl.grade, lines: dlg.length, target, render_lane: tl.render_lane, action_shots: tl.flow_stats?.action_shots || 0 };
+}
+
+function classifyShotFlowV2(text, action, tool, mode) {
+  const hay = `${text || ""} ${action || ""}`.toLowerCase();
+  const isAction = /\b(jog|jogging|run|running|walk|walking|cook|cooking|drive|driving|ride|riding|gym|office|road|street|beach|kitchen|cafe|park|rain)\b/i.test(hay) || /(நட|ஓடு|சமை|ஆபீஸ்|ரோடு|தெரு|கார்|பைக்|பீச்|மழை)/.test(hay);
+  let envTag = "studio";
+  if (/\b(office|desk|laptop)\b|ஆபீஸ்/.test(hay)) envTag = "office";
+  else if (/\b(jog|run|walk|road|street|park|ride|drive)\b|நட|ஓடு|ரோடு|தெரு/.test(hay)) envTag = "road_outdoor";
+  else if (/\b(cook|kitchen)\b|சமை/.test(hay)) envTag = "kitchen";
+  else if (/\b(cafe|coffee|tea)\b|டீ|காபி/.test(hay)) envTag = "cafe";
+  else if (/\b(beach)\b|பீச்/.test(hay)) envTag = "beach";
+  else if (/\b(home|house|room)\b|வீடு/.test(hay)) envTag = "home_indoor";
+  const motionType = isAction ? "i2v_action" : (tool === "manim" || mode === "ui_ux" ? "remotion_2d" : "talking_closeup");
+  return { motionType, envTag };
 }
 
 function buildShotList(dlgArr, rawShots, tl = null) {
@@ -1049,7 +1067,10 @@ function buildShotList(dlgArr, rawShots, tl = null) {
       },
       widget: String(s.widget || "NeonTopicRow"),
       sfx: SFXS.has(sfx) ? sfx : "",
-      notes: String(s.notes || "")
+      notes: String(s.notes || ""),
+      motion_type: classifyShotFlowV2(s.line?.text || d.text, s.action || d.action, tool, tl?.mode).motionType,
+      env_tag: classifyShotFlowV2(s.line?.text || d.text, s.action || d.action, tool, tl?.mode).envTag,
+      scene_prompt: `3D Pixar style, ${spk}, ${classifyShotFlowV2(s.line?.text || d.text, s.action || d.action, tool, tl?.mode).envTag}, ${String(s.notes || s.line?.text || d.text || "").slice(0, 120)}`
     };
   });
   return { version: "1.0", shots };
@@ -1533,13 +1554,14 @@ export default {
             if (hasMath && has3d) tgOpts.dim = "5d";
             else if (hasMath && !tgOpts.dim) tgOpts.dim = "manim";
             else if (has3d && !tgOpts.dim) tgOpts.dim = "blender";
-            if (/\+fast\b/i.test(txt)) tgOpts.fx_mode = "SAFE";
-            const topic = txt.replace(/^(\/\s*)?(reel|mix|cameo|yt|both|video|script)\s*/i, "").replace(/\+(story|tech|math|3d|fast)\b/gi, "").replace(/\s+/g, " ").trim();
+            if (/\+fast\b/i.test(txt)) { tgOpts.fx_mode = "SAFE"; tgOpts.render_lane = "github_fast"; }
+            if (/\+(flow|kaggle|gpu)\b/i.test(txt)) tgOpts.render_lane = "kaggle_heavy";
+            const topic = txt.replace(/^(\/\s*)?(reel|mix|cameo|yt|both|video|script)\s*/i, "").replace(/\+(story|tech|math|3d|fast|flow|kaggle|gpu)\b/gi, "").replace(/\s+/g, " ").trim();
             if (!topic) { await tgApi(env, "sendMessage", { chat_id: cid, text: "Topic அல்லது Script-ஐச் சேர்த்து அனுப்புங்கள்!" }); return; }
             const stMsg = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: cid, parse_mode: "HTML", text: `🧠 <b>Brain:</b> <code>${target.toUpperCase()}</code> | <b>FX:</b> <code>HYBRID</code>\nAI Director script &amp; shots தயாராகிறது...` }) }).then(r => r.json()).catch(() => null);
             if (stMsg?.result?.message_id) tgOpts.tg_msg_id = stMsg.result.message_id;
             const res = await runDirectorAndCommitV2(env, topic, target, useCameo, tgOpts);
-            const finalTxt = res.ok ? `🧠 <b>Brain ✓</b> → 🎙 <b>Voice &amp; 🎨 Render Queued!</b>\nCommit: <code>${escH(res.sha)}</code> | Mode: <code>${escH(res.mode)}</code> | Grade: <code>${escH(res.grade)}</code>\nShots: ${res.lines} | Target: <code>${escH(res.target)}</code>` : `❌ GitHub commit failed! (HTTP ${res.status || "?"})`;
+            const finalTxt = res.ok ? `🧠 <b>Brain ✓</b> → 🎙 <b>Voice &amp; 🎨 Render Queued!</b>\nCommit: <code>${escH(res.sha)}</code> | Mode: <code>${escH(res.mode)}</code> | Grade: <code>${escH(res.grade)}</code>\nShots: ${res.lines} | Route: <code>${escH(res.render_lane || "github_fast")}</code> (${res.action_shots || 0} action) | Target: <code>${escH(res.target)}</code>` : `❌ GitHub commit failed! (HTTP ${res.status || "?"})`;
             const mid = stMsg?.result?.message_id;
             if (mid) await tgApi(env, "editMessageText", { chat_id: cid, message_id: mid, parse_mode: "HTML", text: finalTxt }).catch(() => tgApi(env, "sendMessage", { chat_id: cid, parse_mode: "HTML", text: finalTxt }));
             else await tgApi(env, "sendMessage", { chat_id: cid, parse_mode: "HTML", text: finalTxt });
