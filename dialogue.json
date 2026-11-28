@@ -2,7 +2,7 @@
   {
     "speaker": "ARJUN",
     "text": "மாயா, ₹500 UPI cashback வந்திருக்கு, click பண்ணட்டுமா?",
-    "sfx": "pop",
+    "sfx": "whoosh",
     "voice": "ta-IN-ValluvarNeural",
     "pitch": 0.96,
     "meme": "",
@@ -14,7 +14,7 @@
   {
     "speaker": "MAYA",
     "text": "ஏய் STOP அர்ஜுன்! அது 100% fake scam link, பணம் போயிடும்!",
-    "sfx": "whoosh",
+    "sfx": "pop",
     "voice": "ta-IN-PallaviNeural",
     "pitch": 1.06,
     "meme": "",
@@ -26,7 +26,7 @@
   {
     "speaker": "ARJUN",
     "text": "அடடா, எப்படிக் கண்டுபிடிச்ச?",
-    "sfx": "ding",
+    "sfx": "click",
     "voice": "ta-IN-ValluvarNeural",
     "pitch": 0.96,
     "meme": "",
@@ -38,7 +38,7 @@
   {
     "speaker": "MAYA",
     "text": "பாருங்க, bank எப்போதும் APK link அனுப்பாது — எப்பவும் official app-ல check பண்ணுங்க!",
-    "sfx": "boing",
+    "sfx": "ding",
     "voice": "ta-IN-PallaviNeural",
     "pitch": 1.06,
     "meme": "",

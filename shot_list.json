@@ -27,7 +27,7 @@
         "voice": "ta-IN-ValluvarNeural"
       },
       "widget": "NeonTopicRow",
-      "sfx": "pop",
+      "sfx": "whoosh",
       "notes": ""
     },
     {
@@ -56,7 +56,7 @@
         "voice": "ta-IN-PallaviNeural"
       },
       "widget": "NeonTopicRow",
-      "sfx": "whoosh",
+      "sfx": "pop",
       "notes": ""
     },
     {
@@ -85,7 +85,7 @@
         "voice": "ta-IN-ValluvarNeural"
       },
       "widget": "NeonTopicRow",
-      "sfx": "ding",
+      "sfx": "click",
       "notes": ""
     },
     {
@@ -114,7 +114,7 @@
         "voice": "ta-IN-PallaviNeural"
       },
       "widget": "NeonTopicRow",
-      "sfx": "boing",
+      "sfx": "ding",
       "notes": ""
     }
   ]

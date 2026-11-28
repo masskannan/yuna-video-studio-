@@ -12,85 +12,84 @@
     {
       "part": 1,
       "start_sec": 0,
-      "end_sec": 14,
+      "end_sec": 12,
       "setting": "village_street",
       "time_of_day": "morning",
-      "location": "YUNA STUDIO",
+      "location": "TEA STALL",
       "pose": "listen_ear",
       "prop": "camera",
-      "char_pos": "around",
+      "char_pos": "left",
       "metaphor": "neon_topics",
       "topics": [
-        "UPI",
-        "Cashback",
-        "Scam Alert"
+        "UPI Scam",
+        "Fake Cashback",
+        "Click Warning"
       ],
       "metaphor_items": [
-        "Fake Link",
-        "APK Risk",
-        "Data Theft"
+        "₹500 Offer",
+        "Click Link",
+        "Scam Alert"
       ],
-      "heading": "UPI Scam Warning",
-      "accent": "#38BDF8",
+      "heading": "FAKE UPI CASHBACK SCAM",
+      "accent": "#F43F5E",
       "bgTop": "#0F172A",
       "action": "talk_casual_gesture",
       "media_name": "village_street"
     },
     {
       "part": 2,
-      "start_sec": 14,
-      "end_sec": 28,
+      "start_sec": 12,
+      "end_sec": 26,
       "setting": "tea_shop",
       "time_of_day": "sunset",
-      "location": "TEA STALL",
+      "location": "TECH HUB",
       "pose": "wave",
       "prop": "none",
-      "char_pos": "left",
+      "char_pos": "around",
       "metaphor": "hotel_menu",
       "topics": [
-        "Safety",
-        "Bank App",
-        "Verification"
+        "Scam Clues",
+        "Fake APK",
+        "Bank Policy"
       ],
       "metaphor_items": [
         "No APK Links",
-        "Official App",
-        "Secure Check"
+        "Official App Only",
+        "Never Share OTP"
       ],
-      "heading": "Stay Safe",
-      "accent": "#F43F5E",
+      "heading": "HOW TO DETECT SCAMS",
+      "accent": "#38BDF8",
       "bgTop": "#1E1B4B",
       "action": "explain_point_board",
       "media_name": "tea_shop"
     },
     {
       "part": 3,
-      "start_sec": 28,
+      "start_sec": 26,
       "end_sec": 40,
       "setting": "house_room",
       "time_of_day": "night",
-      "location": "TECH HUB",
+      "location": "YUNA STUDIO",
       "pose": "arms_up",
       "prop": "headband",
       "char_pos": "right",
       "metaphor": "payment_stamp",
       "topics": [
-        "Verified",
-        "Secure UPI",
-        "Smart User"
+        "Stay Safe",
+        "Official App Check"
       ],
       "metaphor_items": [
         "Check Official App",
-        "VERIFIED ✓"
+        "VERIFIED SCAM PROTECTION"
       ],
-      "heading": "Smart Habit",
+      "heading": "STAY SAFE ONLINE",
       "accent": "#10B981",
       "bgTop": "#064E3B",
       "action": "happy_fist_pump",
       "media_name": "house_room"
     }
   ],
-  "tg_msg_id": "373",
+  "tg_msg_id": "384",
   "bgm": "tech",
   "hook_text": "",
   "counters": [],
