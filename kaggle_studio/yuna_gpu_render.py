@@ -1,3 +1,6 @@
+import gc, os
+os.environ.setdefault("HF_HOME", "/tmp/hf_cache")
+os.environ.setdefault("TORCH_HOME", "/tmp/torch_cache")
 import json, os, shutil, subprocess, time, torch, urllib.request
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -20,8 +23,8 @@ else:
     raise RuntimeError("git clone failed")
 
 os.chdir("/kaggle/working/studio")
-subprocess.run(["bash", "-c", "apt-get -qq update || true; apt-get -qq install -y fonts-lohit-taml ffmpeg || true"], check=True)
-subprocess.run(["pip", "install", "-q", "edge-tts"], check=True)
+subprocess.run(["bash", "-c", "apt-get -qq update || true; apt-get -qq install -y fonts-lohit-taml fonts-noto-core ffmpeg || true"], check=True)
+subprocess.run(["pip", "install", "-q", "edge-tts>=7.3.1"], check=True)
 
 subprocess.run(["python3", "scripts/generate_voice.py"], check=True)
 aud = "chunks/master-audio/master_audio.mp3"
@@ -329,7 +332,12 @@ if has_gpu:
                         man[nk] = f"bg_bank/{out_f.name}"
                 print("BG_BANK_NICHE_OK:", nk)
             (bg_dir / "bg_manifest.json").write_text(json.dumps(man, indent=2), encoding="utf-8")
-            del spipe, d_mod; torch.cuda.empty_cache()
+            del spipe, d_mod; gc.collect(); torch.cuda.empty_cache()
+            if "gh_put" in globals():
+                for _wp in sorted(bg_dir.glob("*.webp")):
+                    gh_put(f"public/bg_bank/{_wp.name}", _wp.read_bytes(), f"feat(bg_bank): {_wp.name} [skip ci]")
+                if (bg_dir / "bg_manifest.json").exists():
+                    gh_put("src/bg_manifest.json", (bg_dir / "bg_manifest.json").read_bytes(), "chore(bg_bank): sync bg_manifest.json [skip ci]")
     except Exception as bge:
         print("BG_BANK_SKIP:", bge)
 
@@ -347,15 +355,17 @@ try:
         from diffusers import StableDiffusionXLPipeline, EulerDiscreteScheduler
         from huggingface_hub import hf_hub_download
 
-        _cdb = _j3.loads(_P3("src/rig/characters_db.json").read_text(encoding="utf-8")) if _P3("src/rig/characters_db.json").exists() else {}
+        _cdb = _j3.loads(_P3("characters_db.json").read_text(encoding="utf-8")) if _P3("characters_db.json").exists() else {}
         _clip_dir = _P3("public/kaggle_clips")
         _clip_dir.mkdir(parents=True, exist_ok=True)
         _frames_dir = _P3("out/kaggle_frames")
         _frames_dir.mkdir(parents=True, exist_ok=True)
 
         # Step A: SDXL-Lightning Keyframes (+ IP-Adapter if ref.jpg exists)
+        from transformers import CLIPVisionModelWithProjection
+        _img_enc3 = CLIPVisionModelWithProjection.from_pretrained("h94/IP-Adapter", subfolder="models/image_encoder", torch_dtype=_t3.float16)
         _spipe3 = StableDiffusionXLPipeline.from_pretrained(
-            "stabilityai/stable-diffusion-xl-base-1.0", torch_dtype=_t3.float16, variant="fp16"
+            "stabilityai/stable-diffusion-xl-base-1.0", image_encoder=_img_enc3, torch_dtype=_t3.float16, variant="fp16"
         ).to("cuda:0")
         _lora3 = hf_hub_download("ByteDance/SDXL-Lightning", "sdxl_lightning_4step_lora.safetensors")
         _spipe3.load_lora_weights(_lora3); _spipe3.fuse_lora()
@@ -372,10 +382,11 @@ try:
         for _sh in _sl3["shots"][:10]:
             _sid = str(_sh.get("id", "000"))
             _spk = str((_sh.get("cast") or [{}])[0].get("name", "hero")).lower()
-            _ref_p = _P3(_cdb.get(_spk, {}).get("ref_image", f"public/approved/chars/{_spk}/ref.jpg"))
+            _ref_p = _P3(_cdb.get(_spk, {}).get("ref_image", f"public/approved/chars/{_spk}/front.png"))
             _prm = str(_sh.get("scene_prompt") or f"3D Pixar style character {_spk}, cinematic lighting")
             _kw = {"prompt": _prm, "num_inference_steps": 4, "guidance_scale": 0.0, "width": 480, "height": 832}
             if _has_ipa and _ref_p.exists():
+                _spipe3.set_ip_adapter_scale(0.65)
                 _kw["ip_adapter_image"] = _Im3.open(_ref_p).convert("RGB")
             elif _has_ipa:
                 _kw["ip_adapter_image"] = _Im3.new("RGB", (512, 512), (255, 255, 255))
@@ -407,7 +418,10 @@ try:
                 try:
                     _im_in = _Im3.open(_fp3).convert("RGB").resize((480, 832))
                     _vid_frames = _wan_pipe(image=_im_in, prompt=str(_sh.get("scene_prompt", "")), num_frames=49, num_inference_steps=16, guidance_scale=5.0).frames[0]
-                    export_to_video(_vid_frames, str(_out_mp4), fps=16)
+                    _raw16 = _out_mp4.with_suffix(".16fps.mp4")
+                    export_to_video(_vid_frames, str(_raw16), fps=16)
+                    _sp3.run(["ffmpeg", "-y", "-i", str(_raw16), "-vf", "minterpolate=fps=30:mi_mode=blend,scale=1080:1920:flags=lanczos,unsharp=3:3:0.5", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", str(_out_mp4)], check=True)
+                    _raw16.unlink(missing_ok=True)
                     _done = _out_mp4.exists()
                 except Exception as _ve:
                     print(f"WAN_SHOT_{_sid}_FALLBACK:", _ve)

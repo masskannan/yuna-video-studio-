@@ -404,7 +404,7 @@ async function runDirectorAndCommit(env, topic) {
     });
     if (optRes.ok) { const od = await optRes.json(); const t = od.choices?.[0]?.message?.content?.trim(); if (t) cleanScript = t; }
   } catch (_) {}
-  const sys = "You are YUNA Video Studio Director. Return ONLY valid JSON with keys: timeline (fps=30, total_sec=90, reel_sec=30, mode in cartoon|cinema|ui_ux, scenes list of 3 scenes part 1..3 covering 0..total_sec with heading,accent), characters (ALWAYS 2 to 3 DISTINCT speakers with different type character|worm, body_color, dress_style hoodie|suit|casual, dress_color, expression, hat none|cap|crown|beanie, hat_color, mustache, hair_color, glasses none|round|shades), dialogue_pipe (6-10 alternating lines: 'SPEAKER|VOICE|PITCH|COLOR|SFX|TEXT', voices ONLY from: ta-IN-ValluvarNeural, ta-IN-PallaviNeural, ta-SG-VenbaNeural, en-US-AndrewNeural, en-US-AvaNeural, en-IN-PrabhatNeural, en-IN-NeerjaNeural).";
+  const sys = "You are YUNA Video Studio Director. Write Tamil dialogue in pure Tamil Unicode script (தமிழ்) with English tech words like AI/UPI/OTP (NEVER Romanized Tanglish). Return ONLY valid JSON with keys: timeline (fps=30, total_sec=90, reel_sec=30, mode in cartoon|cinema|ui_ux, scenes list of 3 scenes part 1..3 covering 0..total_sec with heading,accent), characters (ALWAYS 2 to 3 DISTINCT speakers with different type character|worm, body_color, dress_style hoodie|suit|casual, dress_color, expression, hat none|cap|crown|beanie, hat_color, mustache, hair_color, glasses none|round|shades), dialogue_pipe (6-10 alternating lines: 'SPEAKER|VOICE|PITCH|COLOR|SFX|TEXT', voices ONLY from: ta-IN-ValluvarNeural, ta-IN-PallaviNeural, ta-SG-VenbaNeural, en-US-AndrewNeural, en-US-AvaNeural, en-IN-PrabhatNeural, en-IN-NeerjaNeural).";
   let out = null, lastErr = "unknown";
   for (const model of ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]) {
     try {
@@ -1330,7 +1330,7 @@ export default {
                 const dRes = await gh(`/contents/assets/char_drafts/${firstTok}.json?ref=main`, env).then(r => r.ok ? r.json() : null).catch(() => null);
                 if (dRes?.content) {
                   const oldDna = JSON.parse(decodeURIComponent(escape(atob(dRes.content.replace(/\n/g, "")))));
-                  const twRaw = await callGeminiFirst(env, [{ role: "system", content: "Update this Character DNA JSON with the requested tweak. Return ONLY valid JSON with keys: name, style, appearance, outfit, default_voice, sdxl_prompt." }, { role: "user", content: `Current DNA: ${JSON.stringify(oldDna)}\nRequested tweak: ${idea}` }], true);
+                  const twRaw = await callGeminiFirst(env, [{ role: "system", content: "Update this Character DNA JSON with the requested tweak. Write Tamil dialogue in pure Tamil Unicode script (தமிழ்) with English tech words like AI/UPI/OTP (NEVER Romanized Tanglish). Return ONLY valid JSON with keys: name, style, appearance, outfit, default_voice, sdxl_prompt." }, { role: "user", content: `Current DNA: ${JSON.stringify(oldDna)}\nRequested tweak: ${idea}` }], true);
                   dna = parseJsonSafe(twRaw) || { ...oldDna, sdxl_prompt: `${oldDna.sdxl_prompt}, ${idea}` };
                 }
               } else if (hasPhoto) {
@@ -1343,7 +1343,7 @@ export default {
               }
               if (!dna) {
                 const cname = firstTok || ("char_" + Date.now().toString().slice(-4));
-                const gRaw = await callGeminiFirst(env, [{ role: "system", content: "You are a 3D Pixar Character Designer. Return ONLY valid JSON with keys: name, style, appearance, outfit, default_voice (e.g. ta-IN-ValluvarNeural or ta-IN-PallaviNeural), sdxl_prompt (single detailed portrait prompt for 3D Pixar style on clean studio background)." }, { role: "user", content: `Name: ${cname}\nDescription: ${idea || rest || "Friendly Tamil tech creator"}` }], true);
+                const gRaw = await callGeminiFirst(env, [{ role: "system", content: "You are a 3D Pixar Character Designer. Write Tamil dialogue in pure Tamil Unicode script (தமிழ்) with English tech words like AI/UPI/OTP (NEVER Romanized Tanglish). Return ONLY valid JSON with keys: name, style, appearance, outfit, default_voice (e.g. ta-IN-ValluvarNeural or ta-IN-PallaviNeural), sdxl_prompt (single detailed portrait prompt for 3D Pixar style on clean studio background)." }, { role: "user", content: `Name: ${cname}\nDescription: ${idea || rest || "Friendly Tamil tech creator"}` }], true);
                 dna = parseJsonSafe(gRaw) || { name: cname, style: "3D Pixar", appearance: idea || rest, outfit: "casual smart attire", default_voice: "ta-IN-ValluvarNeural", sdxl_prompt: `3D Pixar character portrait of ${cname}, ${idea || rest}, studio lighting, clean background` };
                 dna.name = cname;
               }

@@ -6,6 +6,7 @@ import charsSvgsManifest from "./chars_svgs_manifest.json";
 
 export interface UniversalCharProps {
   name: string;
+  displayName?: string;
   cfg: any;
   mouth: string;
   frame: number;
@@ -61,6 +62,7 @@ export function solveRestRelativeTwoBoneIK(
 
 export const UniversalCharacter: React.FC<UniversalCharProps> = ({
   name,
+  displayName,
   cfg,
   mouth,
   frame,
@@ -199,7 +201,7 @@ export const UniversalCharacter: React.FC<UniversalCharProps> = ({
             )}
           </div>
         </div>
-        <div style={{ position: "absolute", bottom: -26, padding: "2px 12px", borderRadius: 999, backgroundColor: "rgba(15,23,42,0.88)", border: `1.5px solid ${active ? accent : "#475569"}`, color: active ? accent : "#CBD5E1", fontSize: 15, fontWeight: 800, letterSpacing: 0.8 }}>{name.toUpperCase()}</div>
+        <div style={{ position: "absolute", bottom: -26, padding: "2px 12px", borderRadius: 999, backgroundColor: "rgba(15,23,42,0.88)", border: `1.5px solid ${active ? accent : "#475569"}`, color: active ? accent : "#CBD5E1", fontSize: 15, fontWeight: 800, letterSpacing: 0.8 }}>{(displayName || name).toUpperCase()}</div>
       </div>
     );
   }
@@ -245,7 +247,7 @@ export const UniversalCharacter: React.FC<UniversalCharProps> = ({
           <div style={{ position: "absolute", left: `${(mouthBox[0] + mouthBox[2] * 0.25) * 100}%`, top: `${mouthBox[1] * 100}%`, width: `${mouthBox[2] * 48}%`, height: mouthOpenH, borderRadius: "40% 40% 60% 60%", backgroundColor: "#3B0D0C", border: "1.5px solid #991B1B" }} />
         )}
       </div>
-      <div style={{ position: "absolute", bottom: -26, padding: "2px 12px", borderRadius: 999, backgroundColor: "rgba(15,23,42,0.88)", border: `1.5px solid ${active ? accent : "#475569"}`, color: active ? accent : "#CBD5E1", fontSize: 15, fontWeight: 800, letterSpacing: 0.8 }}>{name.toUpperCase()}</div>
+      <div style={{ position: "absolute", bottom: -26, padding: "2px 12px", borderRadius: 999, backgroundColor: "rgba(15,23,42,0.88)", border: `1.5px solid ${active ? accent : "#475569"}`, color: active ? accent : "#CBD5E1", fontSize: 15, fontWeight: 800, letterSpacing: 0.8 }}>{(displayName || name).toUpperCase()}</div>
     </div>
   );
 };

@@ -120,7 +120,7 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
         return (
           <AbsoluteFill key={idx} style={{ opacity, transform: `scale(${zoom}) translate3d(${panX + shakeX}px, ${shakeY}px, 0)` }}>
                 {kClip ? <OffthreadVideo src={staticFile(kClip)} muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 2 }} /> : null}
-        {(Boolean(bgManifest[String(timeline.bg_niche || stg)]) || ["village_street", "tea_shop", "house_room"].includes(stg)) && (timeline.fx_mode || "SAFE") !== "SAFE" && (<>
+        {Boolean(bgManifest[String(timeline.bg_niche || stg)] || bgManifest[stg] || ["village_street", "tea_shop", "house_room"].includes(stg)) && (<>
           <Img src={staticFile(bgManifest[String(timeline.bg_niche || stg)] || bgManifest[stg] || `approved/bg_${stg}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.92 }} />
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 480, background: "linear-gradient(to top, rgba(2,6,23,0.82), transparent)", pointerEvents: "none" }} />
           {/* YUNA_KINETIC_HOOK */}
@@ -130,7 +130,7 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
             </div>
           )}
         </>)}
-            <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" style={{ display: ["village_street", "tea_shop", "house_room"].includes(stg) && (timeline.fx_mode || "SAFE") !== "SAFE" ? "none" : "block" }}>
+            <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" style={{ display: Boolean(bgManifest[String(timeline.bg_niche || stg)] || bgManifest[stg] || ["village_street", "tea_shop", "house_room"].includes(stg)) ? "none" : "block" }}>
               <defs>
                 <linearGradient id={`sky${idx}`} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor={stg === "house_room" ? "#1E293B" : sky1} />
@@ -225,9 +225,9 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
             <div style={{ position: "relative", width: "100%", display: "flex", justifyContent: "space-around", alignItems: "flex-end", paddingTop: 26 }}>
             {charEntries.map(([cname, ccfg], cIdx) => {
                 const rSc = (Array.isArray(timeline.scenes) ? timeline.scenes : []).find((rs: any, ri: number) => (rs.part || ri + 1) === active.part) || {};
-                const hasCustomRig = Boolean((charsManifest as Record<string, any>)[cname.toLowerCase()]);
+                const _rigKeys = Object.keys(charsManifest as Record<string, any>); const _rigAlias = (charsManifest as Record<string, any>)[cname.toLowerCase()] ? cname : (_rigKeys[cIdx % Math.max(1, _rigKeys.length)] || cname); const hasCustomRig = Boolean((charsManifest as Record<string, any>)[_rigAlias.toLowerCase()]);
                 return hasCustomRig ? (
-                  <div key={cname} style={{ transform: wide ? "none" : "scale(1.36)", transformOrigin: "bottom center" }}><UniversalCharacter key={cname} name={cname} cfg={ccfg} mouth={activeSpeaker.toUpperCase() === cname.toUpperCase() && activeLip ? activeLip.mouth : "X"} frame={frame} active={activeSpeaker.toUpperCase() === cname.toUpperCase()} accent={active.accent} lookDir={cIdx === 0 ? 1 : -1} pose={rSc.pose} prop={rSc.prop} action={rSc.action || ""} emotion={rSc.emotion || timeline.emotion || "neutral"} neonRim={timeline.neon_rim} sceneStartFrame={active.startFrame} /></div>
+                  <div key={cname} style={{ transform: wide ? "none" : "scale(1.36)", transformOrigin: "bottom center" }}><UniversalCharacter key={cname} name={_rigAlias} displayName={cname} cfg={ccfg} mouth={activeSpeaker.toUpperCase() === cname.toUpperCase() && activeLip ? activeLip.mouth : "X"} frame={frame} active={activeSpeaker.toUpperCase() === cname.toUpperCase()} accent={active.accent} lookDir={cIdx === 0 ? 1 : -1} pose={rSc.pose} prop={rSc.prop} action={rSc.action || ""} emotion={rSc.emotion || timeline.emotion || "neutral"} neonRim={timeline.neon_rim} sceneStartFrame={active.startFrame} /></div>
                 ) : (
                   <div key={cname} style={{ transform: "scale(1.42)", transformOrigin: "bottom center" }}><CharacterRig
                     key={cname}
