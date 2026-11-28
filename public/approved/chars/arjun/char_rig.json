@@ -160,7 +160,7 @@
     }
   },
   "mouth_visemes": {
-    "A": "layers/mouth_A.svg",
+    "A": "layers/mouth_X.png",
     "B": "layers/mouth_B.svg",
     "C": "layers/mouth_C.svg",
     "D": "layers/mouth_D.svg",
@@ -168,7 +168,7 @@
     "F": "layers/mouth_F.svg",
     "G": "layers/mouth_G.svg",
     "H": "layers/mouth_H.svg",
-    "X": "layers/mouth_X.svg"
+    "X": "layers/mouth_X.png"
   },
   "size": [
     310,
