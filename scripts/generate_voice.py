@@ -343,6 +343,14 @@ def main():
     mood = str(json.load(open(TIMELINE_FILE, "r", encoding="utf-8")).get("bgm", "default")) if os.path.exists(TIMELINE_FILE) else "default"
     mood_bgm = f"assets/audio/bgm_{mood}.mp3"
     active_bgm = mood_bgm if os.path.exists(mood_bgm) else BGM_FILE
+    if not os.path.exists(active_bgm):
+        try:
+            auto_bgm = os.path.join(OUT_DIR, "bgm_auto.wav")
+            subprocess.run([sys.executable, "scripts/synth_bgm.py", auto_bgm, mood, f"{min(45.0, max(12.0, target)):.1f}"], check=True)
+            if os.path.exists(auto_bgm):
+                active_bgm = auto_bgm
+        except Exception as _be:
+            print("SYNTH_BGM_SKIP:", _be)
     if os.path.exists(active_bgm):
         print(f"Mixing BGM with sidechaincompress ducking (target={target:.2f}s) -> -14 LUFS, TP -1.5")
         fc = (
