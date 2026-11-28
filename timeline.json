@@ -1,7 +1,7 @@
 {
   "fps": 30,
   "total_sec": "auto",
-  "reel_sec": 30,
+  "reel_sec": 40,
   "mode": "cartoon",
   "grade": "warm",
   "fx_mode": "HYBRID",
@@ -12,84 +12,85 @@
     {
       "part": 1,
       "start_sec": 0,
-      "end_sec": 6,
-      "setting": "tea_shop",
+      "end_sec": 14,
+      "setting": "village_street",
       "time_of_day": "morning",
-      "location": "TECH HUB",
+      "location": "YUNA STUDIO",
       "pose": "listen_ear",
-      "prop": "none",
-      "char_pos": "left",
+      "prop": "camera",
+      "char_pos": "around",
       "metaphor": "neon_topics",
       "topics": [
-        "UPI Scam",
-        "Fake Link",
-        "Cashback Trap"
+        "UPI",
+        "Cashback",
+        "Scam Alert"
       ],
       "metaphor_items": [
-        "₹500 Cashback",
-        "Click Link?",
-        "Fake Alert"
+        "Fake Link",
+        "APK Risk",
+        "Data Theft"
       ],
-      "heading": "UPI CASHBACK SCAM",
-      "accent": "#EF4444",
+      "heading": "UPI Scam Warning",
+      "accent": "#38BDF8",
       "bgTop": "#0F172A",
       "action": "talk_casual_gesture",
-      "media_name": "tea_shop"
+      "media_name": "village_street"
     },
     {
       "part": 2,
-      "start_sec": 6,
-      "end_sec": 12,
+      "start_sec": 14,
+      "end_sec": 28,
       "setting": "tea_shop",
       "time_of_day": "sunset",
-      "location": "TECH HUB",
+      "location": "TEA STALL",
       "pose": "wave",
-      "prop": "camera",
-      "char_pos": "around",
-      "metaphor": "bus_balancer",
+      "prop": "none",
+      "char_pos": "left",
+      "metaphor": "hotel_menu",
       "topics": [
-        "Scam Link",
-        "Fake APK",
-        "Loss Trap"
+        "Safety",
+        "Bank App",
+        "Verification"
       ],
       "metaphor_items": [
-        "Fake APK",
-        "Scam Link",
-        "Money Lost"
+        "No APK Links",
+        "Official App",
+        "Secure Check"
       ],
-      "heading": "STOP & CHECK",
-      "accent": "#F59E0B",
+      "heading": "Stay Safe",
+      "accent": "#F43F5E",
       "bgTop": "#1E1B4B",
       "action": "explain_point_board",
       "media_name": "tea_shop"
     },
     {
       "part": 3,
-      "start_sec": 12,
-      "end_sec": 30,
+      "start_sec": 28,
+      "end_sec": 40,
       "setting": "house_room",
       "time_of_day": "night",
-      "location": "YUNA STUDIO",
-      "pose": "point_up",
+      "location": "TECH HUB",
+      "pose": "arms_up",
       "prop": "headband",
       "char_pos": "right",
       "metaphor": "payment_stamp",
       "topics": [
-        "No APK Link",
-        "Official App Only"
+        "Verified",
+        "Secure UPI",
+        "Smart User"
       ],
       "metaphor_items": [
-        "No APK via SMS",
-        "Check Official App"
+        "Check Official App",
+        "VERIFIED ✓"
       ],
-      "heading": "VERIFIED SAFETY TIP",
+      "heading": "Smart Habit",
       "accent": "#10B981",
       "bgTop": "#064E3B",
       "action": "happy_fist_pump",
       "media_name": "house_room"
     }
   ],
-  "tg_msg_id": "362",
+  "tg_msg_id": "373",
   "bgm": "tech",
   "hook_text": "",
   "counters": [],
