@@ -31,6 +31,7 @@ for target in ("final/reel_9x16.mp4", "final/final_master.mp4"):
 import glob as _glob
 for _rp in _glob.glob("public/approved/chars/*/char_rig.json"):
     _rj = json.load(open(_rp, encoding="utf-8"))
+    assert _rj.get("schema_version") == "3.1.0", f"QA FAIL {_rp}: expected 3.1.0, got {_rj.get('schema_version')}"
     for _bn, _bi in (_rj.get("bones_px") or {}).items():
         assert _bi.get("length_px", 0) > 10, f"QA FAIL {_rp}: bad bone {_bn}={_bi}"
     for _sp in _glob.glob(os.path.join(os.path.dirname(_rp), "layers", "*.svg")):

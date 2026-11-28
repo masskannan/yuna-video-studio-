@@ -34,9 +34,11 @@ function buildSubScenes(fps: number, durationInFrames: number): SubScene[] {
   }
   const out: SubScene[] = [];
   const stepFrames = fps * 10;
+  const rawTotalSec = Math.max(1, raw.reduce((mx: number, s: any) => Math.max(mx, Number(s.end_sec ?? 0)), 0));
+  const durScale = durationInFrames / (rawTotalSec * fps);
   raw.forEach((s: any, idx: number) => {
-    const sStart = Math.round((s.start_sec ?? 0) * fps);
-    const sEnd = Math.min(durationInFrames, Math.round((s.end_sec ?? (s.start_sec ?? 0) + 30) * fps));
+    const sStart = Math.round((s.start_sec ?? 0) * fps * durScale);
+    const sEnd = Math.min(durationInFrames, Math.round((s.end_sec ?? (s.start_sec ?? 0) + 30) * fps * durScale));
     if (sStart >= durationInFrames || sEnd <= sStart) return;
     const heading = s.heading || s.title || "";
     const accent = s.accent || brand.primary_color || "#38BDF8";
@@ -213,7 +215,7 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
         </div>
 
         {(mode === "cartoon" || mode === "cinema") && charEntries.length ? (
-          <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", alignItems: "center", gap: wide ? 18 : 24, paddingBottom: wide ? 40 : 250 }}>
+          <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", alignItems: "center", gap: wide ? 18 : 24, paddingBottom: wide ? 40 : 250, transform: `scale(${1 + Math.min(1, Math.max(0, (frame - active.startFrame) / Math.max(1, active.endFrame - active.startFrame))) * 0.04})`, transformOrigin: "bottom center" /* camStageZoom */ }}>
             {(timeline.fx_mode || "SAFE") === "SAFE" && frame >= 75 ? (<div style={{ padding: "12px 24px", borderRadius: 16, backgroundColor: "rgba(15, 23, 42, 0.78)", border: `1.5px solid ${active.accent}88`, fontSize: wide ? 36 : 38, fontWeight: 800, textAlign: "center", maxWidth: "92%", boxShadow: "0 10px 30px rgba(0,0,0,0.5)" }}>{active.heading}</div>) : null}
             <div style={{ position: "relative", width: "100%", display: "flex", justifyContent: "space-around", alignItems: "flex-end", paddingTop: 26 }}>
             {charEntries.map(([cname, ccfg], cIdx) => {
