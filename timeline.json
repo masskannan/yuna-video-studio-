@@ -1,109 +1,55 @@
 {
-  "fps": 30,
-  "total_sec": "auto",
-  "reel_sec": 41,
+  "title": "YUNA Studio — 30 Stickman vs 2D vs 3D vs Kaggle AI",
+  "hook_text": "30 Stickman vs 2D vs 3D vs Kaggle AI!",
   "mode": "cartoon",
-  "grade": "warm",
-  "fx_mode": "SAFE",
-  "render_target": "reel",
+  "fx_mode": "HYBRID",
+  "grade": "cyber",
+  "bgm": "upbeat",
+  "fps": 30,
+  "total_sec": 29,
+  "reel_sec": 29,
+  "render_target": "both",
+  "render_lane": "kaggle_heavy",
+  "showcase_demo": true,
   "use_manim": false,
   "use_blender": false,
+  "bg_niche": "cyber_desk",
   "scenes": [
     {
       "part": 1,
       "start_sec": 0,
-      "end_sec": 14,
-      "setting": "tea_shop",
-      "time_of_day": "morning",
-      "location": "TEA STALL",
-      "pose": "listen_ear",
-      "prop": "camera",
-      "char_pos": "around",
-      "metaphor": "neon_topics",
-      "topics": [
-        "AI Myth",
-        "Prompt Fail",
-        "Code Error"
-      ],
-      "metaphor_items": [
-        "Weak Prompt",
-        "Wrong Path",
-        "AI Bug"
-      ],
-      "heading": "AI Romba Vethu-a?",
-      "accent": "#38BDF8",
-      "bgTop": "#0F172A",
-      "action": "talk_casual_gesture",
-      "media_name": "tea_shop"
+      "end_sec": 8,
+      "heading": "1. 30 Stickman Crowd",
+      "accent": "#0284C7",
+      "media_name": "village_street",
+      "action": "wave_hello_energetic"
     },
     {
       "part": 2,
-      "start_sec": 14,
-      "end_sec": 29,
-      "setting": "village_street",
-      "time_of_day": "sunset",
-      "location": "TECH HUB",
-      "pose": "wave",
-      "prop": "none",
-      "char_pos": "left",
-      "metaphor": "hotel_menu",
-      "topics": [
-        "API Setup",
-        "Context",
-        "LLM"
-      ],
-      "metaphor_items": [
-        "Select API",
-        "Add Context",
-        "Fix Code"
-      ],
-      "heading": "Smart Fixes",
-      "accent": "#F43F5E",
-      "bgTop": "#1E1B4B",
-      "action": "explain_point_board",
-      "media_name": "village_street"
+      "start_sec": 8,
+      "end_sec": 15,
+      "heading": "2. 2D SVG Bot Characters",
+      "accent": "#A855F7",
+      "media_name": "tea_shop",
+      "action": "talk_casual_gesture"
     },
     {
       "part": 3,
-      "start_sec": 29,
-      "end_sec": 41,
-      "setting": "house_room",
-      "time_of_day": "night",
-      "location": "YUNA STUDIO",
-      "pose": "arms_up",
-      "prop": "headband",
-      "char_pos": "right",
-      "metaphor": "payment_stamp",
-      "topics": [
-        "Server Crash",
-        "Loop",
-        "Success"
-      ],
-      "metaphor_items": [
-        "No Crash",
-        "AI Loop",
-        "VERIFIED ✓"
-      ],
-      "heading": "Ultimate Twist",
-      "accent": "#10B981",
-      "bgTop": "#064E3B",
-      "action": "happy_fist_pump",
-      "media_name": "house_room"
+      "start_sec": 15,
+      "end_sec": 22,
+      "heading": "3. 3D Pixar Photo Characters",
+      "accent": "#22C55E",
+      "media_name": "house_room",
+      "action": "happy_fist_pump"
+    },
+    {
+      "part": 4,
+      "start_sec": 22,
+      "end_sec": 29,
+      "heading": "4. Kaggle AI Flow Character",
+      "accent": "#F59E0B",
+      "media_name": "village_street",
+      "action": "jogging"
     }
-  ],
-  "tg_msg_id": "416",
-  "bgm": "upbeat",
-  "hook_text": "",
-  "counters": [],
-  "bg_niche": "cyber_desk",
-  "neon_rim": {
-    "color": "#22D3EE",
-    "intensity": 0.8
-  },
-  "render_lane": "github_fast",
-  "flow_stats": {
-    "total_shots": 8,
-    "action_shots": 0,
-    "talking_shots": 8
-  }
+  ]
 }

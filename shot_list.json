@@ -3,50 +3,53 @@
   "shots": [
     {
       "id": "000",
-      "duration_s": 5,
+      "duration_s": 8,
       "tool": "remotion",
       "fallback": "preset",
       "location": "village_street",
       "time_of_day": "morning",
       "camera": {
         "move": "punch_in",
-        "focus": "KANNAN"
+        "focus": "ARUN"
       },
       "cast": [
         {
-          "name": "KANNAN",
-          "pose": "hand_on_hip",
+          "name": "ARUN",
+          "pose": "wave",
           "expression": "happy",
           "lookDir": 1,
-          "prop": "mic"
+          "prop": "none"
         }
       ],
       "line": {
-        "speaker": "KANNAN",
-        "text": "Da! Intha AI ellaam oru vethu da. Athu vazhi thadumarum!",
-        "voice": "ta-IN-ValluvarNeural"
+        "speaker": "ARUN",
+        "voice": "ta-IN-ValluvarNeural",
+        "pitch": 0.98,
+        "color": "#38BDF8",
+        "sfx": "whoosh",
+        "text": "இங்கே பாருங்கள்! ஒரே திரையில் 30 Stickman கதாபாத்திரங்கள் அசத்தலாகப் பேசுகிறார்கள்!"
       },
       "widget": "NeonTopicRow",
       "sfx": "whoosh",
-      "notes": "",
-      "motion_type": "talking_closeup",
+      "notes": "30 stickmen",
+      "motion_type": "remotion_2d",
       "env_tag": "studio",
-      "scene_prompt": "3D Pixar style, KANNAN, studio, Da! Intha AI ellaam oru vethu da. Athu vazhi thadumarum!"
+      "scene_prompt": "30 white screen stickmen"
     },
     {
       "id": "001",
-      "duration_s": 5,
+      "duration_s": 7,
       "tool": "remotion",
       "fallback": "preset",
       "location": "tea_shop",
-      "time_of_day": "sunset",
+      "time_of_day": "morning",
       "camera": {
         "move": "punch_in",
-        "focus": "YUNA"
+        "focus": "MAYA"
       },
       "cast": [
         {
-          "name": "YUNA",
+          "name": "MAYA",
           "pose": "hand_on_hip",
           "expression": "happy",
           "lookDir": -1,
@@ -54,208 +57,89 @@
         }
       ],
       "line": {
-        "speaker": "YUNA",
-        "text": "Oru SEC! Unnoda prompt engineering romba weak, athanalae LAKSHAM mistakes!",
-        "voice": "ta-IN-PallaviNeural"
+        "speaker": "MAYA",
+        "voice": "ta-IN-PallaviNeural",
+        "pitch": 1.05,
+        "color": "#BE123C",
+        "sfx": "pop",
+        "text": "அடுத்து நமது வேகமான 2D SVG பாட் கதாபாத்திரங்கள் இதோ!"
       },
       "widget": "NeonTopicRow",
       "sfx": "pop",
-      "notes": "",
+      "notes": "2D SVG bots",
       "motion_type": "talking_closeup",
-      "env_tag": "studio",
-      "scene_prompt": "3D Pixar style, YUNA, studio, Oru SEC! Unnoda prompt engineering romba weak, athanalae LAKSHAM mistakes!"
+      "env_tag": "cafe",
+      "scene_prompt": "2D SVG bots talking"
     },
     {
       "id": "002",
-      "duration_s": 5,
+      "duration_s": 7,
       "tool": "remotion",
       "fallback": "preset",
       "location": "house_room",
-      "time_of_day": "night",
+      "time_of_day": "sunset",
       "camera": {
         "move": "punch_in",
-        "focus": "KANNAN"
+        "focus": "ARUN"
       },
       "cast": [
         {
-          "name": "KANNAN",
-          "pose": "hand_on_hip",
+          "name": "ARUN",
+          "pose": "point_up",
           "expression": "happy",
           "lookDir": 1,
-          "prop": "mic"
+          "prop": "none"
         }
       ],
       "line": {
-        "speaker": "KANNAN",
-        "text": "Ethu? Naana? Enna panna solra ippo?",
-        "voice": "ta-IN-ValluvarNeural"
+        "speaker": "ARUN",
+        "voice": "ta-IN-ValluvarNeural",
+        "pitch": 0.98,
+        "color": "#38BDF8",
+        "sfx": "ding",
+        "text": "இப்போது புகைப்படத்திலிருந்து உருவான அருண் மற்றும் மாயா 3D கதாபாத்திரங்கள்!"
       },
       "widget": "NeonTopicRow",
       "sfx": "ding",
-      "notes": "",
+      "notes": "3D Pixar chars",
       "motion_type": "talking_closeup",
-      "env_tag": "studio",
-      "scene_prompt": "3D Pixar style, KANNAN, studio, Ethu? Naana? Enna panna solra ippo?"
+      "env_tag": "home_indoor",
+      "scene_prompt": "3D Pixar Arun and Maya talking"
     },
     {
       "id": "003",
-      "duration_s": 5,
+      "duration_s": 7,
       "tool": "remotion",
       "fallback": "preset",
       "location": "village_street",
-      "time_of_day": "night",
+      "time_of_day": "morning",
       "camera": {
         "move": "punch_in",
-        "focus": "YUNA"
+        "focus": "MAYA"
       },
       "cast": [
         {
-          "name": "YUNA",
-          "pose": "hand_on_hip",
-          "expression": "happy",
-          "lookDir": -1,
-          "prop": "mic"
-        }
-      ],
-      "line": {
-        "speaker": "YUNA",
-        "text": "First, oru nalla API select pannu, athu un code-a oru SEC-la fix pannum!",
-        "voice": "ta-IN-PallaviNeural"
-      },
-      "widget": "NeonTopicRow",
-      "sfx": "click",
-      "notes": "",
-      "motion_type": "talking_closeup",
-      "env_tag": "studio",
-      "scene_prompt": "3D Pixar style, YUNA, studio, First, oru nalla API select pannu, athu un code-a oru SEC-la fix pannum!"
-    },
-    {
-      "id": "004",
-      "duration_s": 5,
-      "tool": "remotion",
-      "fallback": "preset",
-      "location": "tea_shop",
-      "time_of_day": "night",
-      "camera": {
-        "move": "punch_in",
-        "focus": "KANNAN"
-      },
-      "cast": [
-        {
-          "name": "KANNAN",
-          "pose": "hand_on_hip",
+          "name": "MAYA",
+          "pose": "wave",
           "expression": "happy",
           "lookDir": 1,
-          "prop": "mic"
+          "prop": "none"
         }
       ],
       "line": {
-        "speaker": "KANNAN",
-        "text": "Aiyaiyo! Ithu enna pudhu kuthukuthu?",
-        "voice": "ta-IN-ValluvarNeural"
-      },
-      "widget": "NeonTopicRow",
-      "sfx": "boing",
-      "notes": "",
-      "motion_type": "talking_closeup",
-      "env_tag": "studio",
-      "scene_prompt": "3D Pixar style, KANNAN, studio, Aiyaiyo! Ithu enna pudhu kuthukuthu?"
-    },
-    {
-      "id": "005",
-      "duration_s": 5,
-      "tool": "remotion",
-      "fallback": "preset",
-      "location": "house_room",
-      "time_of_day": "night",
-      "camera": {
-        "move": "punch_in",
-        "focus": "YUNA"
-      },
-      "cast": [
-        {
-          "name": "YUNA",
-          "pose": "hand_on_hip",
-          "expression": "happy",
-          "lookDir": -1,
-          "prop": "mic"
-        }
-      ],
-      "line": {
-        "speaker": "YUNA",
-        "text": "LLM-kitta context kudutha, SERVER kooda crash aagathu!",
-        "voice": "ta-IN-PallaviNeural"
-      },
-      "widget": "NeonTopicRow",
-      "sfx": "pop",
-      "notes": "",
-      "motion_type": "talking_closeup",
-      "env_tag": "studio",
-      "scene_prompt": "3D Pixar style, YUNA, studio, LLM-kitta context kudutha, SERVER kooda crash aagathu!"
-    },
-    {
-      "id": "006",
-      "duration_s": 5,
-      "tool": "remotion",
-      "fallback": "preset",
-      "location": "village_street",
-      "time_of_day": "night",
-      "camera": {
-        "move": "punch_in",
-        "focus": "KANNAN"
-      },
-      "cast": [
-        {
-          "name": "KANNAN",
-          "pose": "hand_on_hip",
-          "expression": "happy",
-          "lookDir": 1,
-          "prop": "mic"
-        }
-      ],
-      "line": {
-        "speaker": "KANNAN",
-        "text": "Poda! Athu entha ULAGAM-la work aagum?",
-        "voice": "ta-IN-ValluvarNeural"
+        "speaker": "MAYA",
+        "voice": "ta-IN-PallaviNeural",
+        "pitch": 1.05,
+        "color": "#BE123C",
+        "sfx": "whoosh",
+        "text": "கடைசியாக Kaggle GPU உருவாக்கும் சினிமா AI கதாபாத்திரம்!"
       },
       "widget": "NeonTopicRow",
       "sfx": "whoosh",
-      "notes": "",
-      "motion_type": "talking_closeup",
-      "env_tag": "studio",
-      "scene_prompt": "3D Pixar style, KANNAN, studio, Poda! Athu entha ULAGAM-la work aagum?"
-    },
-    {
-      "id": "007",
-      "duration_s": 5,
-      "tool": "remotion",
-      "fallback": "preset",
-      "location": "tea_shop",
-      "time_of_day": "night",
-      "camera": {
-        "move": "punch_in",
-        "focus": "YUNA"
-      },
-      "cast": [
-        {
-          "name": "YUNA",
-          "pose": "hand_on_hip",
-          "expression": "happy",
-          "lookDir": -1,
-          "prop": "mic"
-        }
-      ],
-      "line": {
-        "speaker": "YUNA",
-        "text": "Athu romba simple... Un code-a parthu AI-ye kadavulae nu loop aagum!",
-        "voice": "ta-IN-PallaviNeural"
-      },
-      "widget": "NeonTopicRow",
-      "sfx": "ding",
-      "notes": "",
-      "motion_type": "talking_closeup",
-      "env_tag": "studio",
-      "scene_prompt": "3D Pixar style, YUNA, studio, Athu romba simple... Un code-a parthu AI-ye kadavulae nu loop aagum!"
+      "notes": "Kaggle AI jogging",
+      "motion_type": "i2v_action",
+      "env_tag": "road_outdoor",
+      "scene_prompt": "3D Pixar character Vikram jogging on a sunny morning road, cinematic lighting, 9:16"
     }
   ]
 }

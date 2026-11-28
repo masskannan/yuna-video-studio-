@@ -1,24 +1,18 @@
 {
-  "KANNAN": {
+  "ARUN": {
     "type": "character",
-    "body_color": "#D99B66",
+    "body_color": "#38BDF8",
     "dress_style": "casual",
     "dress_color": "#0284C7",
     "expression": "happy",
-    "hat": "none",
-    "mustache": "none",
-    "glasses": "none",
     "voice": "ta-IN-ValluvarNeural"
   },
-  "YUNA": {
+  "MAYA": {
     "type": "character",
-    "body_color": "#D99B66",
+    "body_color": "#A855F7",
     "dress_style": "casual",
     "dress_color": "#BE123C",
     "expression": "happy",
-    "hat": "none",
-    "mustache": "none",
-    "glasses": "none",
-    "voice": "ta-IN-KaniNeural"
+    "voice": "ta-IN-PallaviNeural"
   }
 }

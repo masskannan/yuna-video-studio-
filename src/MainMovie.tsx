@@ -121,6 +121,7 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
         return (
           <AbsoluteFill key={idx} style={{ opacity, transform: `scale(${zoom}) translate3d(${panX + shakeX}px, ${shakeY}px, 0)` }}>
                 {mode === "stickman" ? <AbsoluteFill style={{ backgroundColor: "#FFFFFF", backgroundImage: "radial-gradient(#CBD5E1 1.5px, transparent 1.5px)", backgroundSize: "36px 36px", zIndex: 1 }} /> : null}
+                {timeline.showcase_demo && idx === 0 ? <AbsoluteFill style={{ backgroundColor: "#FFFFFF", backgroundImage: "radial-gradient(#CBD5E1 1.5px, transparent 1.5px)", backgroundSize: "36px 36px", zIndex: 1 }} /> : null}
                 {kClip ? <OffthreadVideo src={staticFile(kClip)} muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 2 }} /> : null}
         {Boolean(bgManifest[String(timeline.bg_niche || stg)] || bgManifest[stg] || ["village_street", "tea_shop", "house_room"].includes(stg)) && (<>
           <Img src={staticFile(bgManifest[String(timeline.bg_niche || stg)] || bgManifest[stg] || `approved/bg_${stg}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.92 }} />
@@ -228,7 +229,27 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
             {charEntries.map(([cname, ccfg], cIdx) => {
                 const rSc = (Array.isArray(timeline.scenes) ? timeline.scenes : []).find((rs: any, ri: number) => (rs.part || ri + 1) === active.part) || {};
                 const _prefKeys = ["arjun", "maya", "arun"].filter((k) => Boolean((charsManifest as Record<string, any>)[k])); const _isFem = /maya|yuna|priya|divya/i.test(cname) || /Pallavi|Venba|Neerja|Ava/i.test(String(ccfg?.voice || "")); const _rigAlias = (charsManifest as Record<string, any>)[cname.toLowerCase()] ? cname : (_isFem && (charsManifest as Record<string, any>)["maya"] ? "maya" : (_prefKeys[cIdx % Math.max(1, _prefKeys.length)] || cname)); const hasCustomRig = Boolean((charsManifest as Record<string, any>)[_rigAlias.toLowerCase()]);
-                if (mode === "stickman") {
+                if (timeline.showcase_demo && active.part === 1) {
+                      if (cIdx > 0) return null;
+                      return (
+                        <div key="crowd30" style={{ display: "grid", gridTemplateColumns: wide ? "repeat(10, 1fr)" : "repeat(5, 1fr)", gap: 2, width: "100%", padding: "0 16px", justifyItems: "center", alignItems: "end" }}>
+                          {Array.from({ length: 30 }).map((_, si) => (
+                            <div key={si} style={{ transform: wide ? "scale(0.36)" : "scale(0.42)", transformOrigin: "bottom center", height: wide ? 115 : 135, width: wide ? 95 : 110, display: "flex", justifyContent: "center", alignItems: "flex-end" }}>
+                              <StickmanRig name={`S${si + 1}`} frame={frame + si * 3} active={si % 3 === 0} accent={active.accent} mouth={si % 2 === 0 ? "D" : "X"} lookDir={si % 2 === 0 ? 1 : -1} action={si % 4 === 0 ? "walk" : "happy"} colorIdx={si} />
+                            </div>
+                          ))}
+                        </div>
+                      );
+                    }
+                    if (timeline.showcase_demo && active.part === 2) {
+                      const s2n = cIdx === 0 ? "KANNAN" : "YUNA";
+                      return (
+                        <div key={s2n} style={{ transform: wide ? "none" : "scale(1.36)", transformOrigin: "bottom center" }}>
+                          <CharacterRig name={s2n} cfg={ccfg} mouth={activeSpeaker.toUpperCase() === cname.toUpperCase() && activeLip ? activeLip.mouth : "X"} frame={frame} active={activeSpeaker.toUpperCase() === cname.toUpperCase()} accent={active.accent} lookDir={cIdx === 0 ? 1 : -1} pose="wave" prop="mic" />
+                        </div>
+                      );
+                    }
+                    if (mode === "stickman") {
                       return (
                         <div key={cname} style={{ transform: wide ? "none" : "scale(1.22)", transformOrigin: "bottom center" }}>
                           <StickmanRig name={cname} frame={frame} active={activeSpeaker.toUpperCase() === cname.toUpperCase()} accent={active.accent} mouth={activeSpeaker.toUpperCase() === cname.toUpperCase() && activeLip ? activeLip.mouth : "X"} lookDir={cIdx === 0 ? 1 : -1} action={rSc.action || ""} colorIdx={cIdx} />

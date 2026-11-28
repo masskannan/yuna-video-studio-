@@ -1,98 +1,34 @@
 [
   {
-    "speaker": "KANNAN",
-    "text": "Da! Intha AI ellaam oru vethu da. Athu vazhi thadumarum!",
+    "speaker": "ARUN",
+    "voice": "ta-IN-ValluvarNeural",
+    "pitch": 0.98,
+    "color": "#38BDF8",
     "sfx": "whoosh",
-    "voice": "ta-IN-ValluvarNeural",
-    "pitch": 0.96,
-    "meme": "",
-    "emotion": "happy",
-    "hand_pose": "open_palm",
-    "pair_action": "none",
-    "camera_shot": "medium_punch"
+    "text": "இங்கே பாருங்கள்! ஒரே திரையில் 30 Stickman கதாபாத்திரங்கள் அசத்தலாகப் பேசுகிறார்கள்!"
   },
   {
-    "speaker": "YUNA",
-    "text": "Oru SEC! Unnoda prompt engineering romba weak, athanalae LAKSHAM mistakes!",
-    "sfx": "pop",
+    "speaker": "MAYA",
     "voice": "ta-IN-PallaviNeural",
-    "pitch": 1.06,
-    "meme": "",
-    "emotion": "happy",
-    "hand_pose": "open_palm",
-    "pair_action": "none",
-    "camera_shot": "wide_two_shot"
+    "pitch": 1.05,
+    "color": "#BE123C",
+    "sfx": "pop",
+    "text": "அடுத்து நமது வேகமான 2D SVG பாட் கதாபாத்திரங்கள் இதோ!"
   },
   {
-    "speaker": "KANNAN",
-    "text": "Ethu? Naana? Enna panna solra ippo?",
+    "speaker": "ARUN",
+    "voice": "ta-IN-ValluvarNeural",
+    "pitch": 0.98,
+    "color": "#38BDF8",
     "sfx": "ding",
-    "voice": "ta-IN-ValluvarNeural",
-    "pitch": 0.96,
-    "meme": "",
-    "emotion": "thinking",
-    "hand_pose": "open_palm",
-    "pair_action": "none",
-    "camera_shot": "wide_two_shot"
+    "text": "இப்போது புகைப்படத்திலிருந்து உருவான அருண் மற்றும் மாயா 3D கதாபாத்திரங்கள்!"
   },
   {
-    "speaker": "YUNA",
-    "text": "First, oru nalla API select pannu, athu un code-a oru SEC-la fix pannum!",
-    "sfx": "click",
+    "speaker": "MAYA",
     "voice": "ta-IN-PallaviNeural",
-    "pitch": 1.06,
-    "meme": "",
-    "emotion": "happy",
-    "hand_pose": "point",
-    "pair_action": "none",
-    "camera_shot": "wide_two_shot"
-  },
-  {
-    "speaker": "KANNAN",
-    "text": "Aiyaiyo! Ithu enna pudhu kuthukuthu?",
-    "sfx": "boing",
-    "voice": "ta-IN-ValluvarNeural",
-    "pitch": 0.96,
-    "meme": "",
-    "emotion": "thinking",
-    "hand_pose": "open_palm",
-    "pair_action": "none",
-    "camera_shot": "wide_two_shot"
-  },
-  {
-    "speaker": "YUNA",
-    "text": "LLM-kitta context kudutha, SERVER kooda crash aagathu!",
-    "sfx": "pop",
-    "voice": "ta-IN-PallaviNeural",
-    "pitch": 1.06,
-    "meme": "",
-    "emotion": "happy",
-    "hand_pose": "open_palm",
-    "pair_action": "none",
-    "camera_shot": "wide_two_shot"
-  },
-  {
-    "speaker": "KANNAN",
-    "text": "Poda! Athu entha ULAGAM-la work aagum?",
+    "pitch": 1.05,
+    "color": "#BE123C",
     "sfx": "whoosh",
-    "voice": "ta-IN-ValluvarNeural",
-    "pitch": 0.96,
-    "meme": "",
-    "emotion": "thinking",
-    "hand_pose": "open_palm",
-    "pair_action": "none",
-    "camera_shot": "wide_two_shot"
-  },
-  {
-    "speaker": "YUNA",
-    "text": "Athu romba simple... Un code-a parthu AI-ye kadavulae nu loop aagum!",
-    "sfx": "ding",
-    "voice": "ta-IN-PallaviNeural",
-    "pitch": 1.06,
-    "meme": "",
-    "emotion": "happy",
-    "hand_pose": "open_palm",
-    "pair_action": "none",
-    "camera_shot": "wide_two_shot"
+    "text": "கடைசியாக Kaggle GPU உருவாக்கும் சினிமா AI கதாபாத்திரம்!"
   }
 ]
