@@ -151,14 +151,16 @@ export const UniversalCharacter: React.FC<UniversalCharProps> = ({
 
     return (
       <div style={{ position: "relative", width: boxW, height: boxH, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
-        <div style={{ position: "absolute", bottom: -8, width: "68%", height: 22, borderRadius: "50%", background: "radial-gradient(ellipse at center, rgba(2,6,23,0.75) 0%, transparent 72%)", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", bottom: -10, width: "74%", height: 26, borderRadius: "50%", background: "radial-gradient(ellipse at center, rgba(2,6,23,0.72) 0%, transparent 72%)", pointerEvents: "none" }} />
+          <div style={{ position: "absolute", bottom: -2, left: "26%", width: "20%", height: 10, borderRadius: "50%", background: "rgba(2,6,23,0.88)", filter: "blur(2px)", pointerEvents: "none" }} />
+          <div style={{ position: "absolute", bottom: -2, right: "26%", width: "20%", height: 10, borderRadius: "50%", background: "rgba(2,6,23,0.88)", filter: "blur(2px)", pointerEvents: "none" }} />
         <div
           style={{
             position: "absolute",
             width: cw,
             height: ch,
             bottom: 0,
-            transform: `scale(${sc}) scaleX(${lookDir < 0 ? -1 : 1})`,
+            transform: `scale(${sc * (active && mouth === "D" ? 1.025 : 1)}, ${sc * (active && mouth === "D" ? 0.975 : 1)}) scaleX(${lookDir < 0 ? -1 : 1})`,
             transformOrigin: "bottom center",
             ["--shirt-color" as any]: cfg?.dress_color || cfg?.body_color || "#2563EB",
             ["--pant-color" as any]: cfg?.pant_color || "#1E293B",
@@ -196,7 +198,7 @@ export const UniversalCharacter: React.FC<UniversalCharProps> = ({
                 {renderLayer("forearm_r", { position: "absolute", inset: 0 })}
               </div>
             </div>
-            {neonRim && neonRim.intensity > 0.05 && rig.layers.rim_mask && (
+            {false && neonRim && neonRim.intensity > 0.05 && rig.layers.rim_mask && (
               <div style={{ position: "absolute", inset: 0, zIndex: 60, backgroundColor: neonRim.color, opacity: neonRim.intensity * 0.45, mixBlendMode: "screen", WebkitMaskImage: `url(${staticFile(`${basePath}/${rig.layers.rim_mask.src}`)})`, WebkitMaskSize: "100% 100%", pointerEvents: "none" }} />
             )}
           </div>

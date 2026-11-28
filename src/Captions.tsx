@@ -47,7 +47,7 @@ export const Captions: React.FC = () => {
   const speakerColor = activeWord?.color || fallbackColor;
 
   return (
-    <div style={{ position: "absolute", left: isVertical ? 36 : 120, right: isVertical ? 96 : 120, bottom: isVertical ? 235 : 70, minHeight: isVertical ? 135 : 95, display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", zIndex: 50 }}>
+    <div style={{ position: "absolute", left: isVertical ? 36 : 120, right: isVertical ? 96 : 120, bottom: isVertical ? 105 : 65, minHeight: isVertical ? 135 : 95, display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", zIndex: 50 }}>
       {speakerName ? (
         <div style={{ marginBottom: 6, padding: "3px 12px", borderRadius: 999, backgroundColor: "rgba(15, 23, 42, 0.92)", border: `1.5px solid ${speakerColor}`, color: speakerColor, fontFamily: "'Space Grotesk', 'Noto Sans Tamil', sans-serif", fontWeight: 800, fontSize: isVertical ? 18 : 17, letterSpacing: 0.6 }}>
           {speakerName}
@@ -58,7 +58,7 @@ export const Captions: React.FC = () => {
           const isActive = time >= w.start && time <= w.end + 0.05;
           const c = w.color || "#FDE047";
           const m = w.word.match(/^(.+?)([.,!?;:]+)$/);
-          const DISPLAY_FIX: Record<string, string> = { "ஏஐ": "AI", "ஏபிஐ": "API", "சிடிஓ": "CTO", "யூபிஐ": "UPI", "ஜிபீயூ": "GPU", "சிபீயூ": "CPU" };
+          const DISPLAY_FIX: Record<string, string> = { "ஏஐ": "AI", "ஏ": "A", "ஐ": "I", "ஏபிஐ": "API", "சிடிஓ": "CTO", "யூபிஐ": "UPI", "ஜிபீயூ": "GPU", "சிபீயூ": "CPU" };
           const rawCore = m ? m[1] : w.word;
           const core = DISPLAY_FIX[rawCore] || rawCore;
           const punct = m ? m[2] : "";
