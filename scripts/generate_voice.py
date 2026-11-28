@@ -21,13 +21,17 @@ os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(CACHE_DIR, exist_ok=True)
 
 def apply_glossary(text):
+    import re as _re
     if os.path.exists(GLOSSARY_FILE):
         with open(GLOSSARY_FILE, "r", encoding="utf-8") as f:
             glossary = json.load(f)
         if isinstance(glossary, dict):
             for k, v in glossary.items():
-                text = text.replace(str(k), str(v))
-    import re as _re
+                ks = str(k).strip()
+                if ks and ks.isascii() and ks[0].isalnum():
+                    text = _re.sub(rf"\b{_re.escape(ks)}\b", str(v), text)
+                elif ks:
+                    text = text.replace(ks, str(v))
     text = _re.sub(r'₹\s?(\d+)', r'\1 ரூபாய்', text)
     text = _re.sub(r'(\d+)\s?%', r'\1 சதவீதம்', text)
     text = _re.sub(r'(\d+)-(la|ல|nu|னு|ku|கு|oda|ஓட)\b', r'\1 \2', text, flags=_re.IGNORECASE)

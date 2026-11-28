@@ -788,7 +788,7 @@ async function runDirectorAndCommitV2(env, rawText, target = "both", useCameo = 
   const hasSpeakerLines = /(?:^|\n)\s*[A-Za-z0-9_ ]{2,18}\s*:/.test(scriptText);
   if (scriptText.length > 2500 && !hasSpeakerLines && opts.script_mode !== "exact") {
     scriptText = await callAiPool(env, [
-      { role: "system", content: "Condense this content into 3-5 punchy spoken scenes (max 200 words total) for 2-3 characters (KANNAN, YUNA, BUGGY) in the same language (Tamil/English). Output plain dialogue lines." },
+      { role: "system", content: "Condense this content into 3-5 punchy spoken scenes (max 200 words total) for 2-3 characters (ARUN, MAYA, BUGGY) in the same language (Tamil/English). Output plain dialogue lines." },
       { role: "user", content: scriptText.slice(0, 12000) }
     ], false);
   }
@@ -919,7 +919,10 @@ Return ONLY valid JSON:
   const mentioned3d = custom3dChars.filter(c => dlgStr.includes(c));
   for (const [ci, c3d] of mentioned3d.entries()) {
     if (!chars[c3d]) {
-      if (ci === 0 && chars["KANNAN"] && !dlgStr.includes("KANNAN")) delete chars["KANNAN"];
+      if (ci === 0 && chars["KANNAN"] && !/\bKANNAN\b/i.test(topic)) {
+        delete chars["KANNAN"];
+        dlg.forEach(d => { if (String(d.speaker || "").toUpperCase() === "KANNAN") d.speaker = c3d; });
+      }
       if (ci === 1 && chars["YUNA"] && !dlgStr.includes("YUNA")) delete chars["YUNA"];
       chars[c3d] = { type: "character", body_color: ci % 2 === 0 ? "#38BDF8" : "#A855F7", dress_style: "casual", dress_color: ci % 2 === 0 ? "#0284C7" : "#BE123C", expression: "happy", hat: "none", mustache: "none", glasses: "none", voice: ci % 2 === 0 ? "ta-IN-ValluvarNeural" : "ta-IN-PallaviNeural" };
     }
