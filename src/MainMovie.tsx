@@ -19,6 +19,8 @@ import { UiUxOverlay } from "./modes/UiUxOverlay";
 import bgManifestRaw from "./bg_manifest.json";
 const bgManifest = bgManifestRaw as Record<string, string>;
 import kaggleClipsRaw from "./kaggle_clips_manifest.json";
+import props3dRaw from "./props_3d_manifest.json";
+const props3dList = Object.keys(props3dRaw as Record<string, string>);
 const kaggleClips = kaggleClipsRaw as Record<string, string>;
 
 const timeline = timelineRaw as Record<string, any>;
@@ -238,6 +240,19 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
                               <StickmanRig name={`S${si + 1}`} frame={frame + si * 3} active={si % 3 === 0} accent={active.accent} mouth={si % 2 === 0 ? "D" : "X"} lookDir={si % 2 === 0 ? 1 : -1} action={si % 4 === 0 ? "walk" : "happy"} colorIdx={si} />
                             </div>
                           ))}
+                        </div>
+                      );
+                    }
+                    if (timeline.showcase_demo && active.part === 3 && cIdx === 0) {
+                      return (
+                        <div key="props27" style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+                          <div style={{ display: "grid", gridTemplateColumns: wide ? "repeat(6, 1fr)" : "repeat(3, 1fr)", gap: 8, width: "92%", padding: 12, borderRadius: 16, backgroundColor: "rgba(15,23,42,0.88)", border: `2px solid ${active.accent}` }}>
+                            {props3dList.slice(0, 18).map((pn) => (
+                              <div key={pn} style={{ padding: "6px 8px", borderRadius: 10, backgroundColor: "rgba(30,41,59,0.9)", border: "1px solid #475569", color: "#F8FAFC", fontSize: wide ? 15 : 17, fontWeight: 700, textAlign: "center" }}>
+                                📦 {pn.replace(/_/g, " ").toUpperCase()}
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       );
                     }

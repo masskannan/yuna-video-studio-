@@ -3,7 +3,7 @@
   "shots": [
     {
       "id": "000",
-      "duration_s": 8,
+      "duration_s": 12,
       "tool": "remotion",
       "fallback": "preset",
       "location": "village_street",
@@ -27,7 +27,7 @@
         "pitch": 0.98,
         "color": "#38BDF8",
         "sfx": "whoosh",
-        "text": "இங்கே பாருங்கள்! ஒரே திரையில் 30 Stickman கதாபாத்திரங்கள் அசத்தலாகப் பேசுகிறார்கள்!"
+        "text": "வணக்கம்! முதலில் வெள்ளைத் திரையில் 30 Stickman கதாபாத்திரங்கள் ஒரே நேரத்தில் அசைவதைப் பாருங்கள்!"
       },
       "widget": "NeonTopicRow",
       "sfx": "whoosh",
@@ -38,7 +38,7 @@
     },
     {
       "id": "001",
-      "duration_s": 7,
+      "duration_s": 12,
       "tool": "remotion",
       "fallback": "preset",
       "location": "tea_shop",
@@ -62,19 +62,19 @@
         "pitch": 1.05,
         "color": "#BE123C",
         "sfx": "pop",
-        "text": "அடுத்து நமது வேகமான 2D SVG பாட் கதாபாத்திரங்கள் இதோ!"
+        "text": "இரண்டாவதாக நமது வேகமான 2D SVG பாட் கதாபாத்திரங்கள் பேசும் காட்சி இதோ!"
       },
       "widget": "NeonTopicRow",
       "sfx": "pop",
       "notes": "2D SVG bots",
       "motion_type": "talking_closeup",
       "env_tag": "cafe",
-      "scene_prompt": "2D SVG bots talking"
+      "scene_prompt": "2D SVG bots"
     },
     {
       "id": "002",
-      "duration_s": 7,
-      "tool": "remotion",
+      "duration_s": 13,
+      "tool": "blender",
       "fallback": "preset",
       "location": "house_room",
       "time_of_day": "sunset",
@@ -97,18 +97,18 @@
         "pitch": 0.98,
         "color": "#38BDF8",
         "sfx": "ding",
-        "text": "இப்போது புகைப்படத்திலிருந்து உருவான அருண் மற்றும் மாயா 3D கதாபாத்திரங்கள்!"
+        "text": "மூன்றாவதாக வீடு, காலேஜ், பெட், சோபா, பைக், கார், பஸ், லாரி என 27 3D மாடல்களும் இங்கே சேமிக்கப்பட்டுள்ளன!"
       },
       "widget": "NeonTopicRow",
       "sfx": "ding",
-      "notes": "3D Pixar chars",
-      "motion_type": "talking_closeup",
+      "notes": "27 3D props",
+      "motion_type": "remotion_2d",
       "env_tag": "home_indoor",
-      "scene_prompt": "3D Pixar Arun and Maya talking"
+      "scene_prompt": "27 3D props showcase"
     },
     {
       "id": "003",
-      "duration_s": 7,
+      "duration_s": 11,
       "tool": "remotion",
       "fallback": "preset",
       "location": "village_street",
@@ -132,14 +132,14 @@
         "pitch": 1.05,
         "color": "#BE123C",
         "sfx": "whoosh",
-        "text": "கடைசியாக Kaggle GPU உருவாக்கும் சினிமா AI கதாபாத்திரம்!"
+        "text": "கடைசியாக 3D அருண், மாயா மற்றும் Kaggle AI இசைத் தொகுப்புடன் வீடியோ நிறைவடைகிறது!"
       },
       "widget": "NeonTopicRow",
       "sfx": "whoosh",
-      "notes": "Kaggle AI jogging",
+      "notes": "3D Pixar + Kaggle",
       "motion_type": "i2v_action",
       "env_tag": "road_outdoor",
-      "scene_prompt": "3D Pixar character Vikram jogging on a sunny morning road, cinematic lighting, 9:16"
+      "scene_prompt": "3D Pixar character Vikram jogging on sunny road, 9:16"
     }
   ]
 }
