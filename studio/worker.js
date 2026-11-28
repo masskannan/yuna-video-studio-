@@ -429,7 +429,7 @@ async function runDirectorAndCommit(env, topic) {
   out.timeline.use_blender = false;
   const tsec = Math.min(300, Math.max(30, parseInt(out.timeline.total_sec || 90, 10) || 90));
   out.timeline.total_sec = tsec;
-  out.timeline.reel_sec = Math.min(45, Math.max(15, parseInt(out.timeline.reel_sec || 30, 10) || 30));
+  out.timeline.reel_sec = Math.min(60, Math.max(12, parseInt(out.timeline.reel_sec || 20, 10) || 20));
   if (!Array.isArray(out.timeline.scenes) || !out.timeline.scenes.length) {
     const s = Math.floor(tsec / 3);
     out.timeline.scenes = [{ part: 1, start_sec: 0, end_sec: s, heading: "Part 1: Hook", accent: "#38BDF8" }, { part: 2, start_sec: s, end_sec: s * 2, heading: "Part 2: Core", accent: "#A855F7" }, { part: 3, start_sec: s * 2, end_sec: tsec, heading: "Part 3: Takeaway", accent: "#22C55E" }];
@@ -576,6 +576,72 @@ async function loadCharBible(env) {
     cameo: { name: "BUGGY", type: "worm", body_color: "#22C55E", dress_style: "none", expression: "happy", hat: "none", mustache: "none", glasses: "shades", voice: "ta-SG-VenbaNeural" },
     custom: {}
   };
+}
+
+function parseJsonSafe(raw) {
+  const m = String(raw || "").match(/\{[\s\S]*\}/);
+  if (!m) return null;
+  try { return JSON.parse(m[0]); } catch (_) { return null; }
+}
+
+async function callGeminiVisionDNA(env, b64Img, mimeType, cname, hint) {
+  if (!env.GEMINI_API_KEY) return null;
+  const sysPrompt = "You are a 3D Character Designer. Observe the photo carefully and return ONLY valid JSON with keys: name, style, appearance, outfit, default_voice, sdxl_prompt. Keep appearance & outfit detailed for consistent SDXL+IP-Adapter generation.";
+  const usrPrompt = `Character name: ${cname}. Extra instructions: ${hint || "Match exact face, hair, skin tone, and outfit."}`;
+  for (const gm of ["gemini-3.6-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite"]) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent`, {
+        method: "POST",
+        signal: AbortSignal.timeout(20000),
+        headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sysPrompt }] },
+          contents: [{ role: "user", parts: [{ text: usrPrompt }, { inlineData: { mimeType: mimeType || "image/jpeg", data: b64Img } }] }],
+          generationConfig: { temperature: 0.25, responseMimeType: "application/json" }
+        })
+      });
+      if (!r.ok) continue;
+      const d = await r.json();
+      const parsed = parseJsonSafe(d?.candidates?.[0]?.content?.parts?.[0]?.text);
+      if (parsed) return parsed;
+    } catch (_) {}
+  }
+  return null;
+}
+
+async function generateCharPreviewBytes(env, promptText) {
+  if (env.NVIDIA_API_KEY) {
+    try {
+      const r = await fetch("https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-schnell", {
+        method: "POST",
+        signal: AbortSignal.timeout(22000),
+        headers: { "Authorization": `Bearer ${env.NVIDIA_API_KEY}`, "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ prompt: promptText, width: 768, height: 1024, steps: 4, seed: Math.floor(Math.random() * 999999) })
+      });
+      if (r.ok) {
+        const d = await r.json();
+        const b64 = d?.artifacts?.[0]?.base64 || d?.image;
+        if (b64) {
+          const bin = atob(b64);
+          const out = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+          return out;
+        }
+      }
+    } catch (_) {}
+  }
+  try {
+    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(promptText)}?width=768&height=1024&nologo=true&seed=${Math.floor(Math.random() * 99999)}`;
+    const r = await fetch(url, { signal: AbortSignal.timeout(22000) });
+    if (r.ok) return new Uint8Array(await r.arrayBuffer());
+  } catch (_) {}
+  return null;
+}
+
+function u8ToB64(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(bin);
 }
 
 async function callGeminiFirst(env, messages, jsonMode = false) {
@@ -885,9 +951,17 @@ Return ONLY valid JSON:
   if (!tl.bg_niche) tl.bg_niche = _bgRoute.bg_niche;
   if (!tl.neon_rim) tl.neon_rim = _bgRoute.neon_rim;
   const totalWords = dlg.map(d => String(d.text || "").trim().split(/\s+/).length).reduce((a, b) => a + b, 0);
-  const autoReelSec = Math.min(85, Math.max(30, Math.ceil(totalWords / 1.85) + 6));
-  tl.reel_sec = Math.max(Number(tl.reel_sec) || 30, autoReelSec);
-  if (tl.scenes.length) tl.scenes[tl.scenes.length - 1].end_sec = Math.max(tl.scenes[tl.scenes.length - 1].end_sec, tl.reel_sec);
+  const autoReelSec = Math.min(85, Math.max(12, Math.ceil(totalWords / 1.85) + 4));
+  tl.reel_sec = autoReelSec;
+  if (tl.scenes.length) {
+    const prevEnd = Number(tl.scenes[tl.scenes.length - 1].end_sec) || tl.reel_sec;
+    const ratio = tl.reel_sec / Math.max(1, prevEnd);
+    tl.scenes = tl.scenes.map((sc, idx) => ({
+      ...sc,
+      start_sec: idx === 0 ? 0 : Math.round((Number(sc.start_sec) || 0) * ratio),
+      end_sec: idx === tl.scenes.length - 1 ? tl.reel_sec : Math.max(1, Math.round((Number(sc.end_sec) || 0) * ratio))
+    }));
+  }
 
   let upRes = { ok: false }, ncData = {};
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -1064,7 +1138,48 @@ export default {
             if (cb) {
               const cid = String(cb.message?.chat?.id || "");
               if (!env.TG_CHAT_ID || cid !== String(env.TG_CHAT_ID)) return;
-              if (cb.data && (cb.data.startsWith("gpu_app:") || cb.data.startsWith("gpu_reg:") || cb.data.startsWith("gpu_skip:"))) {
+              if (cb.data && (cb.data.startsWith("nc_app:") || cb.data.startsWith("nc_tweak:") || cb.data.startsWith("nc_no:"))) {
+          const [nAct, draftId] = cb.data.split(":", 2);
+          const tgAns = async (txt) => fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/answerCallbackQuery`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ callback_query_id: cb.id, text: txt }) });
+          const tgLock = async (label) => fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/editMessageReplyMarkup`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: cid, message_id: cb.message?.message_id, reply_markup: { inline_keyboard: [[{ text: label, callback_data: "noop" }]] } }) });
+          if (nAct === "nc_no") {
+            await tgAns("Cancelled ❌");
+            await tgLock("❌ Cancelled");
+            return;
+          }
+          if (nAct === "nc_tweak") {
+            await tgAns("Reply with /tweakchar");
+            await tgApi(env, "sendMessage", { chat_id: cid, parse_mode: "HTML", text: `✏️ மாற்றங்களை இப்படிக் கொடுங்கள்:\n<code>/tweakchar ${escH(draftId)} blue hoodie and glasses</code>` });
+            return;
+          }
+          if (nAct === "nc_app") {
+            await tgAns("Saving Character to Bank...");
+            const dRes = await gh(`/contents/assets/char_drafts/${draftId}.json?ref=main`, env).then(r => r.ok ? r.json() : null).catch(() => null);
+            if (!dRes?.content) { await tgLock("⚠️ Draft Expired"); return; }
+            const dna = JSON.parse(decodeURIComponent(escape(atob(dRes.content.replace(/\n/g, "")))));
+            const cname = String(dna.name || "char").toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 24);
+            const photos = cb.message?.photo || [];
+            if (photos.length) {
+              const fid = photos[photos.length - 1].file_id;
+              const gf = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/getFile?file_id=${encodeURIComponent(fid)}`).then(r => r.json()).catch(() => null);
+              if (gf?.ok && gf.result?.file_path) {
+                const buf = new Uint8Array(await fetch(`https://api.telegram.org/file/bot${env.TG_BOT_TOKEN}/${gf.result.file_path}`).then(r => r.arrayBuffer()));
+                const refPath = `public/approved/chars/${cname}/ref.jpg`;
+                const exR = await gh(`/contents/${refPath}?ref=main`, env).then(r => r.ok ? r.json() : null).catch(() => null);
+                await gh(`/contents/${refPath}`, env, { method: "PUT", body: JSON.stringify({ message: `feat(chars): approve ${cname} ref.jpg [skip ci]`, content: u8ToB64(buf), ...(exR?.sha ? { sha: exR.sha } : {}) }) });
+              }
+            }
+            const dbF = await gh("/contents/src/rig/characters_db.json?ref=main", env).then(r => r.ok ? r.json() : null).catch(() => null);
+            const dbObj = dbF?.content ? JSON.parse(decodeURIComponent(escape(atob(dbF.content.replace(/\n/g, ""))))) : {};
+            dbObj[cname] = { ...dna, ref_image: `public/approved/chars/${cname}/ref.jpg`, approved_at: new Date().toISOString(), status: "approved" };
+            await gh("/contents/src/rig/characters_db.json", env, { method: "PUT", body: JSON.stringify({ message: `feat(chars): save ${cname} in characters_db.json [skip ci]`, content: btoa(unescape(encodeURIComponent(JSON.stringify(dbObj, null, 2) + "\n"))), ...(dbF?.sha ? { sha: dbF.sha } : {}) }) });
+            const totalC = Object.keys(dbObj).length;
+            await tgLock(`✅ Approved: ${cname} (${totalC}/15)`);
+            await tgApi(env, "sendMessage", { chat_id: cid, parse_mode: "HTML", text: `🎉 <b>Character Saved!</b>\n👤 <code>${escH(cname)}</code> (${totalC}/15)\n📁 <code>public/approved/chars/${escH(cname)}/ref.jpg</code>` });
+            return;
+          }
+        }
+        if (cb.data && (cb.data.startsWith("gpu_app:") || cb.data.startsWith("gpu_reg:") || cb.data.startsWith("gpu_skip:"))) {
                 const tgAns = async (txt) => fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/answerCallbackQuery`, {
                   method: "POST", headers: { "content-type": "application/json" },
                   body: JSON.stringify({ callback_query_id: cb.id, text: txt })
@@ -1151,7 +1266,7 @@ export default {
             let txt = String(msg?.text || msg?.caption || "").trim();
             // WORKER_MENU_CMD
             if (/^\/\s*menu\b/i.test(txt) && env.TG_BOT_TOKEN) {
-              const mTxt = "🎬 <b>YUNA Studio Quick Menu</b>\n\n• <code>/reel &lt;topic&gt;</code> — Auto 9:16 Reel\n• <code>/mix &lt;topic&gt;</code> — All-in-One (Story + Tech + Manim + 3D)\n• <code>/charprompt [idea]</code> — 3D Character Chart Prompt\n• <code>/setchar &lt;name&gt;</code> + Photo — Save Character Sheet\n• <code>EXACT: &lt;lines&gt;</code> — Exact Script Mode\n\n<b>Combo Tags (2-3 கலக்க):</b>\n<code>/reel +story +math AI 2026</code>\n<code>/reel +story +tech +3d Future Jobs</code>\nTags: <code>+story</code> <code>+tech</code> <code>+math</code> <code>+3d</code> <code>+fast</code>\n\n<b>Tools:</b> <code>/gpu</code> • <code>/status</code> • <code>/cast</code> • <code>/memes</code> • <code>/cancel</code>";
+              const mTxt = "🎬 <b>YUNA Studio Quick Menu</b>\n\n• <code>/reel &lt;topic&gt;</code> — Auto 9:16 Reel\n• <code>/mix &lt;topic&gt;</code> — All-in-One (Story + Tech + Manim + 3D)\n• <code>/charprompt [idea]</code> — 3D Character Chart Prompt\n• <code>/newchar &lt;name&gt; &lt;idea/Photo&gt;</code> — Approve-First Character\n• <code>/chars</code> — Saved Character Bank (10–15)\n• <code>/setchar &lt;name&gt;</code> + Photo — Save Character Sheet\n• <code>EXACT: &lt;lines&gt;</code> — Exact Script Mode\n\n<b>Combo Tags (2-3 கலக்க):</b>\n<code>/reel +story +math AI 2026</code>\n<code>/reel +story +tech +3d Future Jobs</code>\nTags: <code>+story</code> <code>+tech</code> <code>+math</code> <code>+3d</code> <code>+fast</code>\n\n<b>Tools:</b> <code>/gpu</code> • <code>/status</code> • <code>/cast</code> • <code>/memes</code> • <code>/cancel</code>";
               await tgApi(env, "sendMessage", { chat_id: cid, parse_mode: "HTML", text: mTxt });
               return;
             }
@@ -1168,6 +1283,66 @@ export default {
                 method: "POST", headers: { "content-type": "application/json" },
                 body: JSON.stringify({ chat_id: cid, text: gMsg })
               });
+              return;
+            }
+            // WORKER_CHARS_LIST_CMD
+            if (/^\/\s*chars\b/i.test(txt) && env.TG_BOT_TOKEN) {
+              const dbF = await gh("/contents/src/rig/characters_db.json?ref=main", env).then(r => r.ok ? r.json() : null).catch(() => null);
+              const dbObj = dbF?.content ? JSON.parse(decodeURIComponent(escape(atob(dbF.content.replace(/\n/g, ""))))) : {};
+              const keys = Object.keys(dbObj);
+              const listTxt = keys.length ? keys.map((k, i) => `${i + 1}. <b>${escH(k)}</b> — ${escH(dbObj[k].style || "3D")} (${escH(dbObj[k].default_voice || "ta-IN")})`).join("\n") : "இன்னும் கதாபாத்திரங்கள் சேமிக்கப்படவில்லை. <code>/newchar &lt;name&gt; &lt;idea&gt;</code> அனுப்புங்கள்.";
+              await tgApi(env, "sendMessage", { chat_id: cid, parse_mode: "HTML", text: `🎭 <b>Approved Character Bank (${keys.length}/15):</b>\n\n${listTxt}` });
+              return;
+            }
+            // WORKER_NEWCHAR_CMD
+            if (/^\/\s*(newchar|tweakchar)\b/i.test(txt) && env.TG_BOT_TOKEN) {
+              const isTweak = /^\/\s*tweakchar\b/i.test(txt);
+              const rest = txt.replace(/^\/\s*(newchar|tweakchar)\s*/i, "").trim();
+              const parts = rest.split(/\s+/);
+              const firstTok = (parts[0] || "").toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 24);
+              const idea = parts.slice(1).join(" ").trim();
+              const hasPhoto = (Array.isArray(msg?.photo) && msg.photo.length) || msg?.document;
+              await tgApi(env, "sendMessage", { chat_id: cid, text: isTweak ? "✏️ மாற்றங்களுடன் Character Preview உருவாகிறது..." : "🎨 Character DNA & Preview உருவாகிறது..." });
+              let dna = null;
+              let imgBytes = null;
+              if (isTweak && firstTok) {
+                const dRes = await gh(`/contents/assets/char_drafts/${firstTok}.json?ref=main`, env).then(r => r.ok ? r.json() : null).catch(() => null);
+                if (dRes?.content) {
+                  const oldDna = JSON.parse(decodeURIComponent(escape(atob(dRes.content.replace(/\n/g, "")))));
+                  const twRaw = await callGeminiFirst(env, [{ role: "system", content: "Update this Character DNA JSON with the requested tweak. Return ONLY valid JSON with keys: name, style, appearance, outfit, default_voice, sdxl_prompt." }, { role: "user", content: `Current DNA: ${JSON.stringify(oldDna)}\nRequested tweak: ${idea}` }], true);
+                  dna = parseJsonSafe(twRaw) || { ...oldDna, sdxl_prompt: `${oldDna.sdxl_prompt}, ${idea}` };
+                }
+              } else if (hasPhoto) {
+                const fid = (Array.isArray(msg?.photo) && msg.photo.length) ? msg.photo[msg.photo.length - 1].file_id : msg.document?.file_id;
+                const gf = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/getFile?file_id=${fid}`).then(r => r.json()).catch(() => null);
+                if (gf?.result?.file_path) {
+                  imgBytes = new Uint8Array(await fetch(`https://api.telegram.org/file/bot${env.TG_BOT_TOKEN}/${gf.result.file_path}`).then(r => r.arrayBuffer()));
+                  dna = await callGeminiVisionDNA(env, u8ToB64(imgBytes), "image/jpeg", firstTok || "hero", idea);
+                }
+              }
+              if (!dna) {
+                const cname = firstTok || ("char_" + Date.now().toString().slice(-4));
+                const gRaw = await callGeminiFirst(env, [{ role: "system", content: "You are a 3D Pixar Character Designer. Return ONLY valid JSON with keys: name, style, appearance, outfit, default_voice (e.g. ta-IN-ValluvarNeural or ta-IN-PallaviNeural), sdxl_prompt (single detailed portrait prompt for 3D Pixar style on clean studio background)." }, { role: "user", content: `Name: ${cname}\nDescription: ${idea || rest || "Friendly Tamil tech creator"}` }], true);
+                dna = parseJsonSafe(gRaw) || { name: cname, style: "3D Pixar", appearance: idea || rest, outfit: "casual smart attire", default_voice: "ta-IN-ValluvarNeural", sdxl_prompt: `3D Pixar character portrait of ${cname}, ${idea || rest}, studio lighting, clean background` };
+                dna.name = cname;
+              }
+              if (!imgBytes) imgBytes = await generateCharPreviewBytes(env, dna.sdxl_prompt || `3D Pixar portrait of ${dna.name}`);
+              const draftId = isTweak && firstTok ? firstTok : `d_${Date.now().toString(36)}`;
+              const exD = await gh(`/contents/assets/char_drafts/${draftId}.json?ref=main`, env).then(r => r.ok ? r.json() : null).catch(() => null);
+              await gh(`/contents/assets/char_drafts/${draftId}.json`, env, { method: "PUT", body: JSON.stringify({ message: `chore(char_draft): ${draftId} [skip ci]`, content: btoa(unescape(encodeURIComponent(JSON.stringify(dna, null, 2)))), ...(exD?.sha ? { sha: exD.sha } : {}) }) });
+              const cap = `🎭 <b>${escH(dna.name)}</b> (${escH(dna.style || "3D")})\n👕 ${escH(dna.outfit || "-")}\n🗣️ <code>${escH(dna.default_voice || "ta-IN-ValluvarNeural")}</code>`.slice(0, 950);
+              const kb = { inline_keyboard: [[{ text: "✅ Approve & Save", callback_data: `nc_app:${draftId}` }, { text: "✏️ Tweak", callback_data: `nc_tweak:${draftId}` }, { text: "❌ Cancel", callback_data: `nc_no:${draftId}` }]] };
+              if (imgBytes) {
+                const fd = new FormData();
+                fd.append("chat_id", cid);
+                fd.append("photo", new Blob([imgBytes], { type: "image/jpeg" }), "preview.jpg");
+                fd.append("caption", cap);
+                fd.append("parse_mode", "HTML");
+                fd.append("reply_markup", JSON.stringify(kb));
+                await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd });
+              } else {
+                await tgApi(env, "sendMessage", { chat_id: cid, parse_mode: "HTML", text: cap + `\n\n📝 <code>${escH(dna.sdxl_prompt || "")}</code>`, reply_markup: kb });
+              }
               return;
             }
             // WORKER_CHARPROMPT_CMD

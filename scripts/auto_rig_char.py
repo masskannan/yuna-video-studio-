@@ -138,8 +138,8 @@ def vectorize_body_layer(png_path: Path, svg_path: Path, css_var: str, char_id: 
 def generate_9_viseme_svgs(layers_dir: Path, lip_hex: str, box: dict, w: int, h: int):
     cx = (box["x"] + box["w"] / 2) * w
     cy = (box["y"] + box["h"] / 2) * h
-    rw = max(14.0, box["w"] * w * 0.45)
-    rh = max(8.0, box["h"] * h * 0.45)
+    rw = max(12.0, box["w"] * w * 0.24)
+    rh = max(7.0, box["h"] * h * 0.28)
     shapes = {
         "X": (1.00, 0.14, False), "A": (1.04, 0.18, False), "B": (1.00, 0.42, True),
         "C": (1.08, 0.68, True),  "D": (1.05, 1.00, True),  "E": (0.82, 0.78, True),
