@@ -1,6 +1,6 @@
 import json, os, re, sys
 
-VALID_MODES = {"cinema", "cartoon", "ui_ux", "split_pip"}
+VALID_MODES = {"cinema", "cartoon", "ui_ux", "split_pip", "stickman"}
 VALID_SFX = {"", "pop", "whoosh", "click", "ding", "boing"}
 VALID_HATS = {"none", "cap", "crown", "beanie"}
 VALID_MUSTACHES = {"none", "handlebar", "thick", "pencil"}

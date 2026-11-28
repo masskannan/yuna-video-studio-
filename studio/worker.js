@@ -877,8 +877,8 @@ Return ONLY valid JSON:
   tl.render_target = ["reel", "yt", "both"].includes(target) ? target : "both";
   tl.use_manim = false;
   tl.use_blender = false;
-  if (opts.mode && ["cinema", "cartoon", "ui_ux", "split_pip"].includes(opts.mode)) tl.mode = opts.mode;
-  if (!["cinema", "cartoon", "ui_ux", "split_pip"].includes(tl.mode)) tl.mode = "cartoon";
+  if (opts.mode && ["cinema", "cartoon", "ui_ux", "split_pip", "stickman"].includes(opts.mode)) tl.mode = opts.mode;
+  if (!["cinema", "cartoon", "ui_ux", "split_pip", "stickman"].includes(tl.mode)) tl.mode = "cartoon";
   if (opts.grade && ["none", "cyber", "warm", "noir"].includes(opts.grade)) tl.grade = opts.grade;
   if (opts.reel_sec) tl.reel_sec = Math.min(90, Math.max(20, Number(opts.reel_sec) || 45));
   if (opts.fx_mode && ["SAFE", "HYBRID", "PRO"].includes(opts.fx_mode)) tl.fx_mode = opts.fx_mode;
@@ -1290,7 +1290,7 @@ export default {
             let txt = String(msg?.text || msg?.caption || "").trim();
             // WORKER_MENU_CMD
             if (/^\/\s*menu\b/i.test(txt) && env.TG_BOT_TOKEN) {
-              const mTxt = "🎬 <b>YUNA Studio Quick Menu</b>\n\n• <code>/reel &lt;topic&gt;</code> — Auto 9:16 Reel\n• <code>/mix &lt;topic&gt;</code> — All-in-One (Story + Tech + Manim + 3D)\n• <code>/charprompt [idea]</code> — 3D Character Chart Prompt\n• <code>/newchar &lt;name&gt; &lt;idea/Photo&gt;</code> — Approve-First Character\n• <code>/chars</code> — Saved Character Bank (10–15)\n• <code>/setchar &lt;name&gt;</code> + Photo — Save Character Sheet\n• <code>EXACT: &lt;lines&gt;</code> — Exact Script Mode\n\n<b>Combo Tags (2-3 கலக்க):</b>\n<code>/reel +story +math AI 2026</code>\n<code>/reel +story +tech +3d Future Jobs</code>\nTags: <code>+story</code> <code>+tech</code> <code>+math</code> <code>+3d</code> <code>+fast</code>\n\n<b>Tools:</b> <code>/gpu</code> • <code>/status</code> • <code>/cast</code> • <code>/memes</code> • <code>/cancel</code>";
+              const mTxt = "🎬 <b>YUNA Studio Quick Menu</b>\n\n• <code>/reel &lt;topic&gt;</code> — Auto 9:16 Reel\n• <code>/mix &lt;topic&gt;</code> — All-in-One (Story + Tech + Manim + 3D)\n• <code>/charprompt [idea]</code> — 3D Character Chart Prompt\n• <code>/newchar &lt;name&gt; &lt;idea/Photo&gt;</code> — Approve-First Character\n• <code>/chars</code> — Saved Character Bank (10–15)\n• <code>/setchar &lt;name&gt;</code> + Photo — Save Character Sheet\n• <code>EXACT: &lt;lines&gt;</code> — Exact Script Mode\n\n<b>Combo Tags (2-3 கலக்க):</b>\n<code>/reel +story +math AI 2026</code>\n<code>/reel +story +tech +3d Future Jobs</code>\nTags: <code>+stickman</code> <code>+story</code> <code>+tech</code> <code>+math</code> <code>+3d</code> <code>+fast</code>\n\n<b>Tools:</b> <code>/gpu</code> • <code>/status</code> • <code>/cast</code> • <code>/memes</code> • <code>/cancel</code>";
               await tgApi(env, "sendMessage", { chat_id: cid, parse_mode: "HTML", text: mTxt });
               return;
             }
@@ -1552,6 +1552,7 @@ export default {
             if (isMix) { tgOpts.dim = "5d"; tgOpts.mode = "ui_ux"; tgOpts.grade = "cyber"; }
             if (/\+story\b/i.test(txt)) { tgOpts.mode = "cartoon"; tgOpts.grade = "warm"; }
             if (/\+tech\b/i.test(txt)) { tgOpts.mode = "ui_ux"; tgOpts.grade = "cyber"; }
+            if (/\+stickman\b/i.test(txt)) { tgOpts.mode = "stickman"; tgOpts.grade = "none"; tgOpts.render_lane = "github_fast"; }
             const hasMath = /\+math\b/i.test(txt);
             const has3d = /\+3d\b/i.test(txt);
             if (hasMath && has3d) tgOpts.dim = "5d";
@@ -1559,7 +1560,7 @@ export default {
             else if (has3d && !tgOpts.dim) tgOpts.dim = "blender";
             if (/\+fast\b/i.test(txt)) { tgOpts.fx_mode = "SAFE"; tgOpts.render_lane = "github_fast"; }
             if (/\+(flow|kaggle|gpu)\b/i.test(txt)) tgOpts.render_lane = "kaggle_heavy";
-            const topic = txt.replace(/^(\/\s*)?(reel|mix|cameo|yt|both|video|script)\s*/i, "").replace(/\+(story|tech|math|3d|fast|flow|kaggle|gpu)\b/gi, "").replace(/\s+/g, " ").trim();
+            const topic = txt.replace(/^(\/\s*)?(reel|mix|cameo|yt|both|video|script)\s*/i, "").replace(/\+(story|tech|math|3d|fast|flow|kaggle|gpu|stickman)\b/gi, "").replace(/\s+/g, " ").trim();
             if (!topic) { await tgApi(env, "sendMessage", { chat_id: cid, text: "Topic அல்லது Script-ஐச் சேர்த்து அனுப்புங்கள்!" }); return; }
             const stMsg = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: cid, parse_mode: "HTML", text: `🧠 <b>Brain:</b> <code>${target.toUpperCase()}</code> | <b>FX:</b> <code>HYBRID</code>\nAI Director script &amp; shots தயாராகிறது...` }) }).then(r => r.json()).catch(() => null);
             if (stMsg?.result?.message_id) tgOpts.tg_msg_id = stMsg.result.message_id;
