@@ -332,3 +332,121 @@ if has_gpu:
             del spipe, d_mod; torch.cuda.empty_cache()
     except Exception as bge:
         print("BG_BANK_SKIP:", bge)
+
+# 10. FLOW_SHOT_ENGINE_V2: Identity Keyframe (SDXL+IP-Adapter) + I2V Action (Wan2.1) + GitHub Sync
+try:
+    import json as _j3, os as _os3, subprocess as _sp3, base64 as _b643, urllib.request as _ur3
+    from pathlib import Path as _P3
+    _tl3 = _j3.loads(_P3("timeline.json").read_text(encoding="utf-8")) if _P3("timeline.json").exists() else {}
+    _sl3 = _j3.loads(_P3("shot_list.json").read_text(encoding="utf-8")) if _P3("shot_list.json").exists() else {}
+    _lane3 = str(_tl3.get("render_lane", "github_fast")).lower()
+    if _lane3 == "kaggle_heavy" and _sl3.get("shots"):
+        print("FLOW_ENGINE_V2_START:", len(_sl3["shots"]), "shots")
+        import torch as _t3
+        from PIL import Image as _Im3
+        from diffusers import StableDiffusionXLPipeline, EulerDiscreteScheduler
+        from huggingface_hub import hf_hub_download
+
+        _cdb = _j3.loads(_P3("src/rig/characters_db.json").read_text(encoding="utf-8")) if _P3("src/rig/characters_db.json").exists() else {}
+        _clip_dir = _P3("public/kaggle_clips")
+        _clip_dir.mkdir(parents=True, exist_ok=True)
+        _frames_dir = _P3("out/kaggle_frames")
+        _frames_dir.mkdir(parents=True, exist_ok=True)
+
+        # Step A: SDXL-Lightning Keyframes (+ IP-Adapter if ref.jpg exists)
+        _spipe3 = StableDiffusionXLPipeline.from_pretrained(
+            "stabilityai/stable-diffusion-xl-base-1.0", torch_dtype=_t3.float16, variant="fp16"
+        ).to("cuda:0")
+        _lora3 = hf_hub_download("ByteDance/SDXL-Lightning", "sdxl_lightning_4step_lora.safetensors")
+        _spipe3.load_lora_weights(_lora3); _spipe3.fuse_lora()
+        _spipe3.scheduler = EulerDiscreteScheduler.from_config(_spipe3.scheduler.config, timestep_spacing="trailing")
+        _has_ipa = False
+        try:
+            _spipe3.load_ip_adapter("h94/IP-Adapter", subfolder="sdxl_models", weight_name="ip-adapter_sdxl_vit-h.safetensors")
+            _spipe3.set_ip_adapter_scale(0.65)
+            _has_ipa = True
+        except Exception as _ie:
+            print("IPA_LOAD_SKIP:", _ie)
+
+        _shot_frames = {}
+        for _sh in _sl3["shots"][:10]:
+            _sid = str(_sh.get("id", "000"))
+            _spk = str((_sh.get("cast") or [{}])[0].get("name", "hero")).lower()
+            _ref_p = _P3(_cdb.get(_spk, {}).get("ref_image", f"public/approved/chars/{_spk}/ref.jpg"))
+            _prm = str(_sh.get("scene_prompt") or f"3D Pixar style character {_spk}, cinematic lighting")
+            _kw = {"prompt": _prm, "num_inference_steps": 4, "guidance_scale": 0.0, "width": 480, "height": 832}
+            if _has_ipa and _ref_p.exists():
+                _kw["ip_adapter_image"] = _Im3.open(_ref_p).convert("RGB")
+            elif _has_ipa:
+                _kw["ip_adapter_image"] = _Im3.new("RGB", (512, 512), (255, 255, 255))
+                _spipe3.set_ip_adapter_scale(0.0)
+            _img3 = _spipe3(**_kw).images[0]
+            _fp3 = _frames_dir / f"start_{_sid}.png"
+            _img3.save(_fp3)
+            _shot_frames[_sid] = (_fp3, _sh)
+        del _spipe3; _t3.cuda.empty_cache()
+
+        # Step B: Animate clips (Wan2.1 CPU-offload for i2v_action + 2.5D Ken Burns fallback)
+        _wan_pipe = None
+        if any(_sh.get("motion_type") == "i2v_action" for _, _sh in _shot_frames.values()):
+            try:
+                from diffusers import WanImageToVideoPipeline
+                from diffusers.utils import export_to_video
+                _wan_pipe = WanImageToVideoPipeline.from_pretrained("Wan-AI/Wan2.1-I2V-14B-480P-Diffusers", torch_dtype=_t3.float16)
+                _wan_pipe.enable_model_cpu_offload()
+            except Exception as _we:
+                print("WAN_LOAD_FALLBACK:", _we)
+                _wan_pipe = None
+
+        _cman = {}
+        for _sid, (_fp3, _sh) in _shot_frames.items():
+            _out_mp4 = _clip_dir / f"shot_{_sid}.mp4"
+            _dur = max(3, min(8, int(_sh.get("duration_s", 5) or 5)))
+            _done = False
+            if _wan_pipe is not None and _sh.get("motion_type") == "i2v_action":
+                try:
+                    _im_in = _Im3.open(_fp3).convert("RGB").resize((480, 832))
+                    _vid_frames = _wan_pipe(image=_im_in, prompt=str(_sh.get("scene_prompt", "")), num_frames=49, num_inference_steps=16, guidance_scale=5.0).frames[0]
+                    export_to_video(_vid_frames, str(_out_mp4), fps=16)
+                    _done = _out_mp4.exists()
+                except Exception as _ve:
+                    print(f"WAN_SHOT_{_sid}_FALLBACK:", _ve)
+            if not _done:
+                _vf = f"scale=960:1664,zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={_dur*30}:s=480x832:fps=30,format=yuv420p"
+                _sp3.run(["ffmpeg", "-y", "-loop", "1", "-i", str(_fp3), "-vf", _vf, "-t", str(_dur), "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", str(_out_mp4)], check=True)
+            _cman[_sid] = f"kaggle_clips/shot_{_sid}.mp4"
+            print("FLOW_CLIP_OK:", _sid, _out_mp4.stat().st_size)
+
+        _P3("src/kaggle_clips_manifest.json").write_text(_j3.dumps(_cman, indent=2) + "\n", encoding="utf-8")
+        if _wan_pipe is not None:
+            del _wan_pipe; _t3.cuda.empty_cache()
+
+        # Step C: Sync clips & manifest to GitHub if GH_TOKEN is set
+        _gh3 = _os3.environ.get("GH_TOKEN", "")
+        if not _gh3:
+            try:
+                from kaggle_secrets import UserSecretsClient
+                _gh3 = UserSecretsClient().get_secret("GH_TOKEN") or ""
+            except Exception:
+                _gh3 = ""
+        if _gh3:
+            def _gh_put3(rpath, raw_b, msg):
+                _u = f"https://api.github.com/repos/masskannan/yuna-video-studio-/contents/{rpath}"
+                _h = {"Authorization": f"Bearer {_gh3}", "Accept": "application/vnd.github+json", "User-Agent": "YUNA-Kaggle"}
+                _sha = None
+                try:
+                    with _ur3.urlopen(_ur3.Request(_u, headers=_h)) as _resp:
+                        _sha = _j3.loads(_resp.read().decode()).get("sha")
+                except Exception:
+                    pass
+                _pl = {"message": msg, "content": _b643.b64encode(raw_b).decode()}
+                if _sha: _pl["sha"] = _sha
+                _ur3.urlopen(_ur3.Request(_u, data=_j3.dumps(_pl).encode(), headers={**_h, "Content-Type": "application/json"}, method="PUT"))
+            for _sid, _rel in _cman.items():
+                _cf = _P3("public") / _rel
+                if _cf.exists():
+                    _gh_put3(f"public/{_rel}", _cf.read_bytes(), f"feat(kaggle): upload shot_{_sid}.mp4 [skip ci]")
+            _gh_put3("src/kaggle_clips_manifest.json", _P3("src/kaggle_clips_manifest.json").read_bytes(), "feat(kaggle): update kaggle_clips_manifest.json")
+            print("FLOW_GH_SYNC_DONE")
+except Exception as _fe3:
+    print("FLOW_ENGINE_V2_SKIP:", _fe3)
