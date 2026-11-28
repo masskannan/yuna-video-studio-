@@ -1,1 +1,11 @@
-{}
+{
+  "village_street": "approved/bg_village_street.jpg",
+  "tea_shop": "approved/bg_tea_shop.jpg",
+  "house_room": "approved/bg_house_room.jpg",
+  "cyber_desk": "approved/bg_house_room.jpg",
+  "bank_counter": "approved/bg_house_room.jpg",
+  "modern_office": "approved/bg_house_room.jpg",
+  "tech_lab": "approved/bg_house_room.jpg",
+  "mobile_studio": "approved/bg_house_room.jpg",
+  "street_market": "approved/bg_village_street.jpg"
+}
