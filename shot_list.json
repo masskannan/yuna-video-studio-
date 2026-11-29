@@ -3,111 +3,41 @@
   "shots": [
     {
       "id": "000",
-      "duration_s": 12,
+      "duration_s": 10,
       "tool": "remotion",
       "fallback": "preset",
-      "location": "village_street",
+      "location": "house_room",
       "time_of_day": "morning",
       "camera": {
         "move": "punch_in",
-        "focus": "ARUN"
+        "focus": "PENCIL_STYLE"
       },
       "cast": [
         {
-          "name": "ARUN",
+          "name": "PENCIL_STYLE",
           "pose": "wave",
-          "expression": "happy",
+          "expression": "angry",
           "lookDir": 1,
           "prop": "none"
         }
       ],
       "line": {
-        "speaker": "ARUN",
+        "speaker": "PENCIL_STYLE",
         "voice": "ta-IN-ValluvarNeural",
-        "pitch": 0.98,
-        "color": "#38BDF8",
+        "pitch": 0.85,
+        "color": "#1E293B",
         "sfx": "whoosh",
-        "text": "வணக்கம்! முதலில் வெள்ளைத் திரையில் 30 Stickman கதாபாத்திரங்கள் ஒரே நேரத்தில் அசைவதைப் பாருங்கள்!"
+        "text": "என் பெயர் பென்சில் ஸ்டைல்! காகித உலகிலிருந்து வெளியே வந்த முதல் வீரன் நான்!"
       },
       "widget": "NeonTopicRow",
       "sfx": "whoosh",
-      "notes": "30 stickmen",
+      "notes": "Pencil Style intro stance",
       "motion_type": "remotion_2d",
       "env_tag": "studio",
-      "scene_prompt": "30 white screen stickmen"
+      "scene_prompt": "Pencil Style stance"
     },
     {
       "id": "001",
-      "duration_s": 12,
-      "tool": "remotion",
-      "fallback": "preset",
-      "location": "tea_shop",
-      "time_of_day": "morning",
-      "camera": {
-        "move": "punch_in",
-        "focus": "MAYA"
-      },
-      "cast": [
-        {
-          "name": "MAYA",
-          "pose": "hand_on_hip",
-          "expression": "happy",
-          "lookDir": -1,
-          "prop": "mic"
-        }
-      ],
-      "line": {
-        "speaker": "MAYA",
-        "voice": "ta-IN-PallaviNeural",
-        "pitch": 1.05,
-        "color": "#BE123C",
-        "sfx": "pop",
-        "text": "இரண்டாவதாக நமது வேகமான 2D SVG பாட் கதாபாத்திரங்கள் பேசும் காட்சி இதோ!"
-      },
-      "widget": "NeonTopicRow",
-      "sfx": "pop",
-      "notes": "2D SVG bots",
-      "motion_type": "talking_closeup",
-      "env_tag": "cafe",
-      "scene_prompt": "2D SVG bots"
-    },
-    {
-      "id": "002",
-      "duration_s": 13,
-      "tool": "blender",
-      "fallback": "preset",
-      "location": "house_room",
-      "time_of_day": "sunset",
-      "camera": {
-        "move": "punch_in",
-        "focus": "ARUN"
-      },
-      "cast": [
-        {
-          "name": "ARUN",
-          "pose": "point_up",
-          "expression": "happy",
-          "lookDir": 1,
-          "prop": "none"
-        }
-      ],
-      "line": {
-        "speaker": "ARUN",
-        "voice": "ta-IN-ValluvarNeural",
-        "pitch": 0.98,
-        "color": "#38BDF8",
-        "sfx": "ding",
-        "text": "மூன்றாவதாக வீடு, காலேஜ், பெட், சோபா, பைக், கார், பஸ், லாரி என 27 3D மாடல்களும் இங்கே சேமிக்கப்பட்டுள்ளன!"
-      },
-      "widget": "NeonTopicRow",
-      "sfx": "ding",
-      "notes": "27 3D props",
-      "motion_type": "remotion_2d",
-      "env_tag": "home_indoor",
-      "scene_prompt": "27 3D props showcase"
-    },
-    {
-      "id": "003",
       "duration_s": 11,
       "tool": "remotion",
       "fallback": "preset",
@@ -115,11 +45,81 @@
       "time_of_day": "morning",
       "camera": {
         "move": "punch_in",
-        "focus": "MAYA"
+        "focus": "BLAZE"
       },
       "cast": [
         {
-          "name": "MAYA",
+          "name": "BLAZE",
+          "pose": "hand_on_hip",
+          "expression": "happy",
+          "lookDir": -1,
+          "prop": "none"
+        }
+      ],
+      "line": {
+        "speaker": "BLAZE",
+        "voice": "ta-IN-PallaviNeural",
+        "pitch": 0.96,
+        "color": "#DC2626",
+        "sfx": "pop",
+        "text": "ஓஹோ! வெறும் பென்சில் கோட்டால் என் வேகத்தை உன்னால் பிடிக்க முடியுமா?"
+      },
+      "widget": "NeonTopicRow",
+      "sfx": "pop",
+      "notes": "Speed dash",
+      "motion_type": "remotion_2d",
+      "env_tag": "studio",
+      "scene_prompt": "Pencil Style dash"
+    },
+    {
+      "id": "002",
+      "duration_s": 11,
+      "tool": "remotion",
+      "fallback": "preset",
+      "location": "village_street",
+      "time_of_day": "sunset",
+      "camera": {
+        "move": "punch_in",
+        "focus": "PENCIL_STYLE"
+      },
+      "cast": [
+        {
+          "name": "PENCIL_STYLE",
+          "pose": "point_up",
+          "expression": "angry",
+          "lookDir": 1,
+          "prop": "none"
+        }
+      ],
+      "line": {
+        "speaker": "PENCIL_STYLE",
+        "voice": "ta-IN-ValluvarNeural",
+        "pitch": 0.85,
+        "color": "#1E293B",
+        "sfx": "boing",
+        "text": "வேகம் மட்டுமல்ல! இந்த பறக்கும் உதை மற்றும் பவர் பஞ்ச் தாக்குதலைப் பார்!"
+      },
+      "widget": "NeonTopicRow",
+      "sfx": "boing",
+      "notes": "Power punch",
+      "motion_type": "remotion_2d",
+      "env_tag": "studio",
+      "scene_prompt": "Pencil Style punch"
+    },
+    {
+      "id": "003",
+      "duration_s": 10,
+      "tool": "remotion",
+      "fallback": "preset",
+      "location": "village_street",
+      "time_of_day": "night",
+      "camera": {
+        "move": "punch_in",
+        "focus": "PENCIL_STYLE"
+      },
+      "cast": [
+        {
+          "name": "PENCIL_STYLE",
           "pose": "wave",
           "expression": "happy",
           "lookDir": 1,
@@ -127,19 +127,19 @@
         }
       ],
       "line": {
-        "speaker": "MAYA",
-        "voice": "ta-IN-PallaviNeural",
-        "pitch": 1.05,
-        "color": "#BE123C",
-        "sfx": "whoosh",
-        "text": "கடைசியாக 3D அருண், மாயா மற்றும் Kaggle AI இசைத் தொகுப்புடன் வீடியோ நிறைவடைகிறது!"
+        "speaker": "PENCIL_STYLE",
+        "voice": "ta-IN-ValluvarNeural",
+        "pitch": 0.85,
+        "color": "#1E293B",
+        "sfx": "ding",
+        "text": "இது வெறும் ஆரம்பம் தான்! அடுத்த எபிசோடில் இன்னும் பெரிய வில்லனைச் சந்திப்போம்!"
       },
       "widget": "NeonTopicRow",
-      "sfx": "whoosh",
-      "notes": "3D Pixar + Kaggle",
-      "motion_type": "i2v_action",
-      "env_tag": "road_outdoor",
-      "scene_prompt": "3D Pixar character Vikram jogging on sunny road, 9:16"
+      "sfx": "ding",
+      "notes": "Flying kick outro",
+      "motion_type": "remotion_2d",
+      "env_tag": "studio",
+      "scene_prompt": "Pencil Style kick"
     }
   ]
 }

@@ -1,34 +1,34 @@
 [
   {
-    "speaker": "ARUN",
+    "speaker": "PENCIL_STYLE",
     "voice": "ta-IN-ValluvarNeural",
-    "pitch": 0.98,
-    "color": "#38BDF8",
+    "pitch": 0.85,
+    "color": "#1E293B",
     "sfx": "whoosh",
-    "text": "வணக்கம்! முதலில் வெள்ளைத் திரையில் 30 Stickman கதாபாத்திரங்கள் ஒரே நேரத்தில் அசைவதைப் பாருங்கள்!"
+    "text": "என் பெயர் பென்சில் ஸ்டைல்! காகித உலகிலிருந்து வெளியே வந்த முதல் வீரன் நான்!"
   },
   {
-    "speaker": "MAYA",
+    "speaker": "BLAZE",
     "voice": "ta-IN-PallaviNeural",
-    "pitch": 1.05,
-    "color": "#BE123C",
+    "pitch": 0.96,
+    "color": "#DC2626",
     "sfx": "pop",
-    "text": "இரண்டாவதாக நமது வேகமான 2D SVG பாட் கதாபாத்திரங்கள் பேசும் காட்சி இதோ!"
+    "text": "ஓஹோ! வெறும் பென்சில் கோட்டால் என் வேகத்தை உன்னால் பிடிக்க முடியுமா?"
   },
   {
-    "speaker": "ARUN",
+    "speaker": "PENCIL_STYLE",
     "voice": "ta-IN-ValluvarNeural",
-    "pitch": 0.98,
-    "color": "#38BDF8",
-    "sfx": "ding",
-    "text": "மூன்றாவதாக வீடு, காலேஜ், பெட், சோபா, பைக், கார், பஸ், லாரி என 27 3D மாடல்களும் இங்கே சேமிக்கப்பட்டுள்ளன!"
+    "pitch": 0.85,
+    "color": "#1E293B",
+    "sfx": "boing",
+    "text": "வேகம் மட்டுமல்ல! இந்த பறக்கும் உதை மற்றும் பவர் பஞ்ச் தாக்குதலைப் பார்!"
   },
   {
-    "speaker": "MAYA",
-    "voice": "ta-IN-PallaviNeural",
-    "pitch": 1.05,
-    "color": "#BE123C",
-    "sfx": "whoosh",
-    "text": "கடைசியாக 3D அருண், மாயா மற்றும் Kaggle AI இசைத் தொகுப்புடன் வீடியோ நிறைவடைகிறது!"
+    "speaker": "PENCIL_STYLE",
+    "voice": "ta-IN-ValluvarNeural",
+    "pitch": 0.85,
+    "color": "#1E293B",
+    "sfx": "ding",
+    "text": "இது வெறும் ஆரம்பம் தான்! அடுத்த எபிசோடில் இன்னும் பெரிய வில்லனைச் சந்திப்போம்!"
   }
 ]

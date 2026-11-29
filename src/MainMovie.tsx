@@ -14,6 +14,7 @@ import { Captions } from "./Captions";
 import { CharacterRig, CharConfig } from "./rig/CharacterRig";
 import { UniversalCharacter } from "./rig/UniversalCharacter";
 import { StickmanRig } from "./rig/StickmanRig";
+import { PencilStyleRig } from "./rig/PencilStyleRig";
 import charsManifest from "./rig/chars_manifest.json";
 import { UiUxOverlay } from "./modes/UiUxOverlay";
 import bgManifestRaw from "./bg_manifest.json";
@@ -261,6 +262,13 @@ export const MainMovie: React.FC<{ wide?: boolean }> = ({ wide = true }) => {
                       return (
                         <div key={s2n} style={{ transform: wide ? "none" : "scale(1.36)", transformOrigin: "bottom center" }}>
                           <CharacterRig name={s2n} cfg={ccfg} mouth={activeSpeaker.toUpperCase() === cname.toUpperCase() && activeLip ? activeLip.mouth : "X"} frame={frame} active={activeSpeaker.toUpperCase() === cname.toUpperCase()} accent={active.accent} lookDir={cIdx === 0 ? 1 : -1} pose="wave" prop="mic" />
+                        </div>
+                      );
+                    }
+                    if (mode === "stickman" && (cname.toUpperCase().includes("PENCIL") || timeline.pencil_mode)) {
+                      return (
+                        <div key={cname} style={{ transform: wide ? "none" : "scale(1.24)", transformOrigin: "bottom center" }}>
+                          <PencilStyleRig name={cname} frame={frame} active={activeSpeaker.toUpperCase() === cname.toUpperCase()} accent={active.accent} mouth={activeSpeaker.toUpperCase() === cname.toUpperCase() && activeLip ? activeLip.mouth : "X"} lookDir={cIdx === 0 ? 1 : -1} action={rSc.action || ""} />
                         </div>
                       );
                     }

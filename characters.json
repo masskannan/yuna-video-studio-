@@ -1,17 +1,15 @@
 {
-  "ARUN": {
+  "PENCIL_STYLE": {
     "type": "character",
-    "body_color": "#38BDF8",
-    "dress_style": "casual",
-    "dress_color": "#0284C7",
-    "expression": "happy",
+    "body_color": "#1E293B",
+    "dress_style": "none",
+    "expression": "angry",
     "voice": "ta-IN-ValluvarNeural"
   },
-  "MAYA": {
+  "BLAZE": {
     "type": "character",
-    "body_color": "#A855F7",
-    "dress_style": "casual",
-    "dress_color": "#BE123C",
+    "body_color": "#DC2626",
+    "dress_style": "none",
     "expression": "happy",
     "voice": "ta-IN-PallaviNeural"
   }
